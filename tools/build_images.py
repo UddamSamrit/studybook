@@ -37,6 +37,7 @@ def chrome():
             r'C:\Program Files\Google\Chrome\Application\chrome.exe',
             r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
             os.path.expanduser('~/.cache/ms-playwright/chromium_headless_shell-*/*/*'),
+            os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell'),
             '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
     for p in pats:
         hits = [h for h in sorted(glob.glob(p)) if 'headless' in os.path.basename(h) or 'chrome' in os.path.basename(h).lower()]
@@ -74,7 +75,7 @@ body{{margin:0;width:1200px;height:630px;background:#1C2A4A;color:#fff;overflow:
 .here{{border-color:#F5B700}}
 .body{{position:absolute;left:190px;top:0;right:{right}px;bottom:0;display:flex;flex-direction:column;justify-content:center}}
 .brand{{font-size:30px;font-weight:500;color:#C4CCDD;margin:0 0 26px}}
-h1{{margin:0;font-size:{size}px;font-weight:800;line-height:1.16;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere;line-break:anywhere;text-wrap:balance}}
+h1{{margin:0;font-size:{size}px;font-weight:800;line-height:1.16;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}}
 .en{{margin:22px 0 0;font-size:36px;font-weight:500;color:#fff;line-height:1.25}}
 .meta{{margin:30px 0 0;font-size:27px;font-weight:500;color:#C4CCDD}}
 .pic{{position:absolute;right:70px;top:135px;width:360px;height:360px;border-radius:50%;background:#F4F6F9;display:flex;
@@ -111,16 +112,18 @@ def main():
 
     og = os.path.join(ROOT, 'og')
     os.makedirs(og, exist_ok=True)
-    units = [json.load(io.open(p, encoding='utf-8')) for p in glob.glob(os.path.join(ROOT, '*', 'unit.json'))]
+    units = [json.load(io.open(p, encoding='utf-8')) for p in sorted(glob.glob(os.path.join(ROOT, '**', 'unit.json'), recursive=True))
+             if not os.path.relpath(p, ROOT).replace(os.sep, '/').startswith('it/interview/')]
     for u in units:
         cards = u['cards']
         words = sum(len(g['items']) for g in u['vocab'])
-        # the unit's first big-picture tile says what it is about; the first card is often just an intro
         tiles = (u.get('explain') or {}).get('tiles') or []
         src = tiles[0]['img'] if tiles else cards[0]['img']
         img = os.path.join(ROOT, u['slug'], src.replace('/', os.sep))
         meta = f'{len(cards)} cards · {words} words'
-        shot(exe, cover_page(u['title_ko'], u['title_en'], meta, img), os.path.join(og, u['slug'] + '.png'), 1200, 630, wait=5000)
+        out = os.path.join(og, u['slug'] + '.png')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        shot(exe, cover_page(u['title_ko'], u['title_en'], meta, img), out, 1200, 630, wait=5000)
     shot(exe, cover_page(CFG['title'], 'See it, hear it, say it',
                          f'{len(units)} units'), os.path.join(og, 'home.png'), 1200, 630, wait=5000)
     print(f'{len(ANY) + len(MASK) + len(APPLE) + len(FAV)} icons, {len(units) + 1} covers')
