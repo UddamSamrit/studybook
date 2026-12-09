@@ -9,7 +9,7 @@ Uddam's study site (GitHub Pages, https://uddamsamrit.github.io/studybook/) and 
 apps/web/     the site; everything here is published (pages, public/, manifest, sw.js)
 apps/bot/     todo_bot.py, the Telegram bot (runs from ~/.studybook-bot, not from here)
 tools/        site builders; they write into apps/web
-.claude/      the studybook skill (/studybook), local only, git-ignored
+~/.claude/skills/studybook   the studybook skill (/studybook), outside the repo
 ```
 
 Books are folders under `apps/web/` with a `book.json`, nested by category:
