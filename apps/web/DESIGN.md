@@ -53,6 +53,16 @@ station title 1.32rem 800; body 0.9rem; meta 0.8rem with tabular numerals.
 - Fonts are served from `public/fonts` (Gothic A1 latin, Noto Sans Khmer), never from Google, so the
   security policy in `_headers` can stay `'self'` only.
 - Every page has a canonical link, Open Graph tags and JSON-LD; `og/` holds the share images.
+- Header: every page except the homepage starts with a breadcrumb (Home › IT › DevOps › …), made by
+  `pagekit.crumbs_html()`, with matching BreadcrumbList JSON-LD. On a unit page on a phone (under 600px)
+  only the parent shows, as "‹ Kubernetes: zero to hero". Book pages say what is inside in plain words
+  ("12 units · 110 picture cards · 172 words").
+- Footer: every page ends with `pagekit.site_footer()`: © year, Samrit Uddam, and links (Home, RSS feed,
+  Sitemap, samrituddam.com, GitHub).
+- App (PWA): `manifest.webmanifest` has shortcuts and install screenshots (`public/screens/`, made by
+  `build_images.py`). `sw.js` keeps every page you open, plus styles, scripts, fonts and icons, so visited
+  pages open with no signal; other pages show `offline.html`. Audio stays online only. Change `VERSION` in
+  `sw.js` when its file list changes.
 - Light and dark both follow the system setting.
 - No eyebrow labels, gradient text, glass, emoji or unicode icons; icons are drawn SVG strokes.
 - Unit pictures are flat 2D object drawings (PRODUCT.md brand commitment).

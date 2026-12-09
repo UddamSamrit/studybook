@@ -30,7 +30,7 @@ python tools/build_ielts.py english/ielts/plan IELTS page from plan.json
 python tools/build_stations.py                 every book page and the homepage
 python tools/build_feed.py                     feed.xml
 python tools/build_sitemap.py                  sitemap.xml and robots.txt
-python tools/build_images.py                   PNG icons and og/ share images (needs Chrome)
+python tools/build_images.py                   PNG icons, og/ share images, app screenshots (needs Chrome)
 python tools/check_links.py                    must say 0 broken before a PR
 ```
 

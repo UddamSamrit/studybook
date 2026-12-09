@@ -6,10 +6,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 /* ---------- sign band (sticky, carries the tabs) ---------- */
 .usign{position:sticky;top:0;z-index:40;background:var(--sign);color:var(--on-sign);padding-top:env(safe-area-inset-top)}
 .usign .row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-top:.7rem}
-.back{display:inline-flex;align-items:center;gap:.35rem;color:var(--on-sign-2);text-decoration:none;font-weight:700;font-size:.86rem;
-  min-height:40px;padding-right:.4rem}
-.back svg{width:18px;height:18px}
-.back:hover{color:var(--on-sign)}
 .utitle{padding:.2rem 0 .75rem}
 .utitle h1{margin:0;font-size:clamp(1.35rem,5.6vw,1.8rem);font-weight:800;letter-spacing:-.015em;line-height:1.2;word-break:keep-all}
 .utitle p{margin:.2rem 0 0;font-size:.84rem;color:var(--on-sign-2)}

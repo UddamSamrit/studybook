@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uddam's Studybook</title>
 <meta name="description" content="Study books with picture cards, native audio, Q&A and words: English, Kubernetes and interview prep, with Khmer translations.">
-<meta name="theme-color" content="#1C2A4A">
+<meta name="theme-color" content="#1C2A4A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://studybook.samrituddam.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Uddam's Studybook">
@@ -16,7 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="public/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="public/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="public/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Studybook">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -158,7 +161,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   <div class="in wrap">
     <div>
       <h1>Uddam's Studybook</h1>
-      <p>Studybook line · <span id="count">1</span> station open</p>
+      <p class="summary">Study books with pictures, audio and words</p>
     </div>
     <button class="install" id="install" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install app
@@ -314,9 +317,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   var live=[].slice.call(document.querySelectorAll('.stop[data-unit]')).filter(function(s){return s.querySelector('a.station');});
-  var n=live.length;
-  document.getElementById('count').parentNode.lastChild.textContent=n===1?' station open':' stations open';
-  document.getElementById('count').textContent=n;
 
   // NEW holds until the unit is opened once
   var seen=get(KEY_SEEN,[]);

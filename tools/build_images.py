@@ -59,6 +59,22 @@ def shot(exe, page, out, w, h, transparent=False, wait=0):
     os.unlink(f.name)
 
 
+SCREENS = [('', 'home-narrow.png', 390, 844), ('it/devops/kubernetes/05-config', 'unit-narrow.png', 390, 844),
+           ('', 'home-wide.png', 1440, 900), ('it/devops/kubernetes', 'book-wide.png', 1440, 900)]
+
+
+def screens(exe):
+    out_dir = os.path.join(ROOT, 'public', 'screens')
+    os.makedirs(out_dir, exist_ok=True)
+    for rel, name, w, h in SCREENS:
+        page = os.path.join(ROOT, rel, 'index.html')
+        subprocess.run([exe, '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                        '--allow-file-access-from-files', '--force-prefers-reduced-motion', '--virtual-time-budget=4000',
+                        f'--window-size={w},{h}', f'--screenshot={os.path.join(out_dir, name)}', 'file://' + page],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+    return len(SCREENS)
+
+
 def icon_page(svg, n):
     svg = svg.replace('<svg ', f'<svg width="{n}" height="{n}" style="display:block" ', 1)
     return f'<!doctype html><html><body style="margin:0;background:transparent">{svg}</body></html>'
@@ -126,7 +142,8 @@ def main():
         shot(exe, cover_page(u['title_ko'], u['title_en'], meta, img), out, 1200, 630, wait=5000)
     shot(exe, cover_page(CFG['title'], 'See it, hear it, say it',
                          f'{len(units)} units'), os.path.join(og, 'home.png'), 1200, 630, wait=5000)
-    print(f'{len(ANY) + len(MASK) + len(APPLE) + len(FAV)} icons, {len(units) + 1} covers')
+    n = screens(exe)
+    print(f'{len(ANY) + len(MASK) + len(APPLE) + len(FAV)} icons, {len(units) + 1} covers, {n} app screenshots')
 
 
 if __name__ == '__main__':
