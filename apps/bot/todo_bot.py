@@ -4,7 +4,8 @@
     python apps/bot/todo_bot.py            run the bot (long polling, never exits)
     python apps/bot/todo_bot.py --once     post today's dashboard to the group and exit
 
-Settings come from ~/.studybook-bot/config.env (never from this public repo):
+Settings come from the first file that exists: $STUDYBOOK_ENV, .env at the repo root (when run from
+the repo), or ~/.studybook-bot/config.env. Both files are git-ignored; the template is .env.example:
 
     TELEGRAM_BOT_TOKEN=123:ABC          from @BotFather
     TELEGRAM_CHAT_ID=-100...            the group the bot answers in
@@ -45,8 +46,20 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 HOME = os.path.expanduser('~/.studybook-bot')
+
+
+def env_file():
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(os.path.dirname(here))
+    repo = os.path.join(root, '.env') if here.endswith(os.path.join('apps', 'bot')) else ''
+    for p in (os.environ.get('STUDYBOOK_ENV', ''), repo, os.path.join(HOME, 'config.env')):
+        if p and os.path.isfile(p):
+            return p
+    sys.exit('No settings found: copy .env.example to .env and fill in the token and the group id.')
+
+
 CFG = {}
-for line in io.open(os.path.join(HOME, 'config.env'), encoding='utf-8'):
+for line in io.open(env_file(), encoding='utf-8'):
     if '=' in line and not line.lstrip().startswith('#'):
         k, v = line.strip().split('=', 1)
         CFG[k] = v

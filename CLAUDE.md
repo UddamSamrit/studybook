@@ -53,8 +53,8 @@ After changing content, rebuild what it touches, then run `build_stations.py`, `
 
 - Standard library only (`apps/bot/requirements.txt` stays empty). Plain text, no emoji in messages.
 - Reads `life/todo/todo.json` and `english/ielts/plan/plan.json` from the live site, with a saved copy for offline.
-- Secrets live only in `~/.studybook-bot/config.env` (template: `apps/bot/.env.example`). Never put the token in the repo.
-  A new setting goes in both the bot and `.env.example`.
+- Secrets live only in the root `.env` (git-ignored) and `~/.studybook-bot/config.env`, template `.env.example`.
+  Never commit the token. A new setting goes in both the bot and `.env.example`.
 - Deploy only after QA, once the change is on `main`: steps in `apps/bot/README.md`.
 - It must post every day (05:00 dashboard, 06:30 IELTS, 21:30 review), so test changes with a copy of
   `~/.studybook-bot` (set `HOME` to a temp folder), never against the live group.
