@@ -129,7 +129,8 @@ main>section:first-of-type{animation:none}
   header h1{font-size:2.2rem}
   main{columns:2;column-gap:18px}
   main>section{break-inside:avoid;display:inline-block;width:100%}
-  main>p{column-span:all}
+  main>p,main>.wide{column-span:all}
+  main>.wide{display:block;margin-bottom:18px}
 }
 @media (min-width:1440px){.wrap{max-width:1240px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

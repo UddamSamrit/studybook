@@ -1,4 +1,4 @@
-const VERSION = 'v4';
+const VERSION = 'v5';
 const OFFLINE = 'offline.html';
 const SHELL = 'studybook-shell-' + VERSION;
 const PAGES = 'studybook-pages-' + VERSION;
@@ -50,14 +50,16 @@ function trim(cache) {
 }
 
 function page(e) {
-  const fresh = Promise.resolve(e.preloadResponse).then((r) => r || fetch(e.request));
-  e.waitUntil(fresh.then((res) => {
-    if (!res || !res.ok || res.redirected) return null;
-    return caches.open(PAGES).then((c) => c.put(e.request, res.clone()).then(() => trim(c)));
-  }).catch(() => null));
-  return fresh.catch(() =>
-    caches.match(e.request, { ignoreSearch: true })
-      .then((hit) => hit || caches.match(OFFLINE)));
+  return Promise.resolve(e.preloadResponse)
+    .then((r) => r || fetch(e.request))
+    .then((res) => {
+      if (res && res.ok && !res.redirected) {
+        const copy = res.clone();
+        e.waitUntil(caches.open(PAGES).then((c) => c.put(e.request, copy).then(() => trim(c))).catch(() => null));
+      }
+      return res;
+    })
+    .catch(() => caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || caches.match(OFFLINE)));
 }
 
 function asset(e) {

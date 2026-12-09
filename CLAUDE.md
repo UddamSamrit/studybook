@@ -32,6 +32,8 @@ python tools/build_feed.py                     feed.xml
 python tools/build_sitemap.py                  sitemap.xml and robots.txt
 python tools/build_images.py                   PNG icons, og/ share images, app screenshots (needs Chrome)
 python tools/check_links.py                    must say 0 broken before a PR
+node tools/check_offline.mjs <https url>       offline app test: run on the PR's Cloudflare Preview (https);
+                                               once: cd tools && npm i --no-save playwright-core
 ```
 
 After changing content, rebuild what it touches, then run `build_stations.py`, `build_feed.py`,
