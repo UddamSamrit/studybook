@@ -10,8 +10,8 @@ made by build_todo.py). Books can nest as deep as needed:
 
     index.html                              the top-level books
     english/index.html                      English: Reading, Listening, Speaking, Writing
-    english/speaking/index.html             the Speaking units
-    english/speaking/<unit>/index.html      a unit page (render_unit.py)
+    english/skills/speaking/index.html      the Speaking units
+    english/skills/speaking/<unit>/index.html  a unit page (render_unit.py)
 
 Units that sit directly under the site root (no book) are listed on the root page too.
 A book.json with "draft": true is left out (with everything inside it) until you remove the flag.

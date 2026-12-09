@@ -1,0 +1,583 @@
+{
+ "title": "Samrit Uddam Life",
+ "title_km": "ជីវិតរបស់ Samrit Uddam",
+ "description": "The system for my life: top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, startup ideas, new people, a timed plan from 5:00 to 22:00 and an end-of-day review.",
+ "order": 0,
+ "goal": "Stay focused and productive",
+ "footer": [
+  "DISCIPLINE > MOTIVATION",
+  "Small progress every day."
+ ],
+ "groups": [
+  {
+   "id": "priorities",
+   "kind": "priorities",
+   "num": 1,
+   "title": "TOP 3 PRIORITIES",
+   "km": "អាទិភាពកំពូលទាំង 3",
+   "color": "#D7372B",
+   "items": [
+    {
+     "id": "p1",
+     "code": "P1",
+     "short": "Most important task",
+     "en": "Your most important task today. Set it with: p1 your task",
+     "km": "ការងារសំខាន់បំផុតថ្ងៃនេះ",
+     "must": true
+    },
+    {
+     "id": "p2",
+     "code": "P2",
+     "short": "Second important task",
+     "en": "Your second task. Set it with: p2 your task",
+     "km": "ការងារសំខាន់ទីពីរ"
+    },
+    {
+     "id": "p3",
+     "code": "P3",
+     "short": "Third important task",
+     "en": "Your third task. Set it with: p3 your task",
+     "km": "ការងារសំខាន់ទីបី"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "kind": "checklist",
+   "num": 2,
+   "title": "WORK AND DEVELOPMENT (WINTEX MEGA PLUS)",
+   "km": "ការងារ និងការអភិវឌ្ឍ",
+   "color": "#0052A4",
+   "items": [
+    {
+     "id": "w1",
+     "short": "Backend development",
+     "en": "Backend development.",
+     "km": "ការអភិវឌ្ឍ backend"
+    },
+    {
+     "id": "w2",
+     "short": "Frontend development",
+     "en": "Frontend development.",
+     "km": "ការអភិវឌ្ឍ frontend"
+    },
+    {
+     "id": "w3",
+     "short": "API / Integration",
+     "en": "API and integration work.",
+     "km": "API និងការភ្ជាប់ប្រព័ន្ធ"
+    },
+    {
+     "id": "w4",
+     "short": "Bug fixing",
+     "en": "Fix bugs.",
+     "km": "ជួសជុល bug"
+    },
+    {
+     "id": "w5",
+     "short": "Code review",
+     "en": "Review your team's code.",
+     "km": "ពិនិត្យកូដរបស់ក្រុម"
+    },
+    {
+     "id": "w6",
+     "short": "Testing and deployment",
+     "en": "Test and deploy.",
+     "km": "តេស្ត និង deploy"
+    }
+   ],
+   "weekdays": true,
+   "weekend_note": "Weekend: no office work today. Rest, or put time into SOCHEATAAI."
+  },
+  {
+   "id": "learn",
+   "kind": "checklist",
+   "num": 3,
+   "title": "LEARNING AND GROWTH",
+   "km": "ការរៀន និងការរីកចម្រើន",
+   "color": "#00A84D",
+   "items": [
+    {
+     "id": "l1",
+     "short": "English reading: Second Chance, 20 pages, 5 new words",
+     "en": "Read 20 pages of Second Chance and write 5 new words with the Khmer meaning.",
+     "km": "អានសៀវភៅ Second Chance 20 ទំព័រ ហើយសរសេរពាក្យថ្មី 5 ជាមួយអត្ថន័យខ្មែរ។",
+     "must": true
+    },
+    {
+     "id": "l2",
+     "short": "English listening: 10 minutes",
+     "en": "Listen to 10 minutes of BBC 6 Minute English or VOA Learning English.",
+     "km": "ស្តាប់ BBC 6 Minute English ឬ VOA 10 នាទី។",
+     "link": "https://www.bbc.co.uk/learningenglish"
+    },
+    {
+     "id": "l3",
+     "short": "English speaking: 1 minute, recorded",
+     "en": "Say in English, for 1 minute, what you read today. Record it.",
+     "km": "និយាយជាភាសាអង់គ្លេស 1 នាទី អំពីអ្វីដែលអ្នកបានអាន ហើយថតទុក។",
+     "must": true
+    },
+    {
+     "id": "l4",
+     "short": "English writing: 3 sentences",
+     "en": "Write 3 sentences with today's new words.",
+     "km": "សរសេរប្រយោគ 3 ដោយប្រើពាក្យថ្មីថ្ងៃនេះ។"
+    },
+    {
+     "id": "l5",
+     "short": "Technical learning: one Kubernetes unit",
+     "en": "Study one Kubernetes unit on the studybook.",
+     "km": "រៀនមេរៀន Kubernetes មួយនៅលើ studybook។",
+     "link": "../../it/devops/kubernetes/"
+    },
+    {
+     "id": "l6",
+     "short": "AI / New technology",
+     "en": "Read or try one new thing about AI or new technology.",
+     "km": "អាន ឬសាកល្បងរឿងថ្មីមួយអំពី AI ឬបច្ចេកវិទ្យាថ្មី។"
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "kind": "checklist",
+   "num": 4,
+   "title": "PERSONAL PROJECTS",
+   "km": "គម្រោងផ្ទាល់ខ្លួន",
+   "color": "#996CAC",
+   "items": [
+    {
+     "id": "j1",
+     "short": "SOCHEATAAI: CTO work",
+     "en": "CTO work for SOCHEATAAI: plan, build or review one thing.",
+     "km": "ការងារ CTO សម្រាប់ SOCHEATAAI៖ រៀបចំ សាងសង់ ឬពិនិត្យរឿងមួយ។"
+    },
+    {
+     "id": "j2",
+     "short": "Studybook",
+     "en": "Work on the studybook site.",
+     "km": "ធ្វើការលើ studybook។"
+    },
+    {
+     "id": "j3",
+     "short": "Business development",
+     "en": "Business development.",
+     "km": "ការអភិវឌ្ឍអាជីវកម្ម"
+    },
+    {
+     "id": "j4",
+     "short": "Research and innovation",
+     "en": "Research and new ideas.",
+     "km": "ការស្រាវជ្រាវ និងគំនិតថ្មី"
+    }
+   ]
+  },
+  {
+   "id": "leadership",
+   "kind": "checklist",
+   "title": "LEADERSHIP",
+   "km": "ភាពជាអ្នកដឹកនាំ",
+   "color": "#EF7C1C",
+   "items": [
+    {
+     "id": "m1",
+     "short": "Help or give feedback to one person",
+     "en": "Help one teammate, or give one person clear and kind feedback.",
+     "km": "ជួយមិត្តរួមក្រុមម្នាក់ ឬផ្តល់មតិច្បាស់ និងសុភាពដល់ម្នាក់។"
+    },
+    {
+     "id": "m2",
+     "short": "Make one decision, write why",
+     "en": "Make one decision and write down why in two lines.",
+     "km": "សម្រេចចិត្តមួយ ហើយសរសេរហេតុផលពីរបន្ទាត់។"
+    },
+    {
+     "id": "m3",
+     "short": "Share one team update",
+     "en": "Share one short update with your team: what is done, what is next, what is blocked.",
+     "km": "ចែករំលែកព័ត៌មានខ្លីមួយជាមួយក្រុម៖ អ្វីរួច អ្វីបន្ទាប់ អ្វីជាប់គាំង។"
+    },
+    {
+     "id": "m4",
+     "short": "Learn one leadership idea, 10 minutes",
+     "en": "Spend 10 minutes on leadership: a book, a podcast or an article.",
+     "km": "ចំណាយ 10 នាទីលើភាពជាអ្នកដឹកនាំ៖ សៀវភៅ podcast ឬអត្ថបទ។"
+    }
+   ],
+   "num": 5
+  },
+  {
+   "id": "startup",
+   "kind": "notes",
+   "title": "STARTUP IDEA",
+   "km": "គំនិតអាជីវកម្មថ្មី",
+   "color": "#996CAC",
+   "list_key": "idea",
+   "fields": [
+    {
+     "key": "idea",
+     "label": "Idea of the day",
+     "list": true
+    },
+    {
+     "key": "problem",
+     "label": "Problem it solves"
+    },
+    {
+     "key": "customer",
+     "label": "Who has this problem"
+    },
+    {
+     "key": "test",
+     "label": "Next small test"
+    }
+   ],
+   "num": 6
+  },
+  {
+   "id": "network",
+   "kind": "checklist",
+   "title": "NETWORK AND COMMUNITY",
+   "km": "មិត្តភក្តិ និងសហគមន៍",
+   "color": "#00A84D",
+   "fields": [
+    {
+     "key": "met",
+     "label": "New people today",
+     "list": true
+    }
+   ],
+   "items": [
+    {
+     "id": "n1",
+     "short": "Say hello to one new person",
+     "en": "Send one message to a new person: LinkedIn, Telegram, a meetup or at work. Say who you are and why.",
+     "km": "ផ្ញើសារមួយទៅមនុស្សថ្មីម្នាក់៖ LinkedIn Telegram ការជួបជុំ ឬនៅកន្លែងធ្វើការ។"
+    },
+    {
+     "id": "n2",
+     "short": "Help in one community",
+     "en": "Answer one question or share one useful thing in a developer community (Telegram group, Facebook group, GitHub).",
+     "km": "ឆ្លើយសំណួរមួយ ឬចែករំលែករឿងមានប្រយោជន៍មួយក្នុងសហគមន៍អ្នកអភិវឌ្ឍន៍។"
+    },
+    {
+     "id": "n3",
+     "short": "Keep in touch with one friend",
+     "en": "Message or call one friend or old colleague, just to ask how they are.",
+     "km": "ផ្ញើសារ ឬទូរស័ព្ទទៅមិត្ត ឬអតីតមិត្តរួមការងារម្នាក់ ដើម្បីសួរសុខទុក្ខ។"
+    }
+   ],
+   "num": 7
+  },
+  {
+   "id": "progress",
+   "kind": "progress",
+   "num": 8,
+   "title": "DAILY PROGRESS",
+   "km": "វឌ្ឍនភាពប្រចាំថ្ងៃ"
+  },
+  {
+   "id": "pending",
+   "kind": "notes",
+   "num": 9,
+   "title": "FOLLOW-UP / PENDING",
+   "km": "តាមដាន / កំពុងរង់ចាំ",
+   "color": "#5A6C93",
+   "fields": [
+    {
+     "key": "follow",
+     "label": "Follow up with"
+    },
+    {
+     "key": "waiting",
+     "label": "Waiting for"
+    },
+    {
+     "key": "review",
+     "label": "Need to review"
+    }
+   ]
+  },
+  {
+   "id": "blockers",
+   "kind": "notes",
+   "num": 10,
+   "title": "BLOCKERS / CHALLENGES",
+   "km": "ឧបសគ្គ / បញ្ហា",
+   "color": "#5A6C93",
+   "fields": [
+    {
+     "key": "issue",
+     "label": "Issue"
+    },
+    {
+     "key": "reason",
+     "label": "Reason"
+    },
+    {
+     "key": "next",
+     "label": "Next action"
+    }
+   ]
+  },
+  {
+   "id": "wins",
+   "kind": "list",
+   "num": 11,
+   "title": "TODAY'S ACHIEVEMENTS",
+   "km": "សមិទ្ធផលថ្ងៃនេះ",
+   "color": "#5A6C93",
+   "key": "win",
+   "slots": 3
+  },
+  {
+   "id": "schedule",
+   "kind": "schedule",
+   "num": 12,
+   "title": "TIME MANAGEMENT",
+   "km": "ការគ្រប់គ្រងពេលវេលា",
+   "color": "#1C2A4A",
+   "sections": [
+    {
+     "id": "morning",
+     "title": "Morning",
+     "range": "05:00 - 12:00"
+    },
+    {
+     "id": "afternoon",
+     "title": "Afternoon",
+     "range": "12:00 - 18:00"
+    },
+    {
+     "id": "evening",
+     "title": "Evening",
+     "range": "18:00 - 22:00"
+    }
+   ],
+   "items": [
+    {
+     "id": "t1",
+     "code": "T1",
+     "section": "morning",
+     "time": "05:00",
+     "short": "Wake up",
+     "en": "Wake up at 5:00. Get out of bed straight away.",
+     "km": "ក្រោកម៉ោង 5:00។",
+     "must": true
+    },
+    {
+     "id": "t2",
+     "code": "T2",
+     "section": "morning",
+     "time": "05:15",
+     "short": "Run 30 minutes",
+     "en": "Run for 30 minutes at an easy pace.",
+     "km": "រត់ 30 នាទី។",
+     "must": true
+    },
+    {
+     "id": "t3",
+     "code": "T3",
+     "section": "morning",
+     "time": "06:00",
+     "short": "Shower / Breakfast",
+     "en": "Shower and eat breakfast.",
+     "km": "ងូតទឹក និងញ៉ាំអាហារពេលព្រឹក។"
+    },
+    {
+     "ref": "l1",
+     "section": "morning",
+     "time": "06:30"
+    },
+    {
+     "ref": "l2",
+     "section": "morning",
+     "time": "07:15"
+    },
+    {
+     "id": "t4",
+     "code": "T4",
+     "section": "morning",
+     "time": "08:00",
+     "short": "Start work at Wintex: P1 first",
+     "en": "Start work at Wintex Mega Plus with your first priority.",
+     "km": "ចាប់ផ្តើមការងារជាមួយអាទិភាពទីមួយ។",
+     "weekdays": true
+    },
+    {
+     "id": "t5",
+     "code": "T5",
+     "section": "afternoon",
+     "time": "12:00",
+     "short": "Lunch / Break",
+     "en": "Lunch and a real break.",
+     "km": "អាហារថ្ងៃត្រង់ និងសម្រាក។"
+    },
+    {
+     "id": "t6",
+     "code": "T6",
+     "section": "afternoon",
+     "time": "13:00",
+     "short": "Deep work at Wintex",
+     "en": "Deep development work at Wintex. No chat, no phone.",
+     "km": "ការងារអភិវឌ្ឍដោយផ្តោតអារម្មណ៍។",
+     "weekdays": true
+    },
+    {
+     "id": "t7",
+     "code": "T7",
+     "section": "afternoon",
+     "time": "16:30",
+     "short": "Review daily progress",
+     "en": "Before you leave at 17:00, look at what you finished and log your hours.",
+     "km": "ពិនិត្យអ្វីដែលបានធ្វើ ហើយកត់ម៉ោង។",
+     "weekdays": true
+    },
+    {
+     "id": "t8",
+     "code": "T8",
+     "section": "evening",
+     "time": "20:00",
+     "short": "SOCHEATAAI / personal projects",
+     "en": "CTO work for SOCHEATAAI or another personal project.",
+     "km": "ការងារ CTO សម្រាប់ SOCHEATAAI ឬគម្រោងផ្ទាល់ខ្លួន។"
+    },
+    {
+     "ref": "l3",
+     "section": "evening",
+     "time": "21:00"
+    },
+    {
+     "ref": "l4",
+     "section": "evening",
+     "time": "21:15"
+    },
+    {
+     "id": "t9",
+     "code": "T9",
+     "section": "evening",
+     "time": "21:30",
+     "short": "Review the day, plan tomorrow",
+     "en": "Write the end-of-day review and put your running clothes out.",
+     "km": "សរសេរការពិនិត្យថ្ងៃ ហើយរៀបចំសម្លៀកបំពាក់រត់។"
+    },
+    {
+     "id": "t10",
+     "code": "T10",
+     "section": "evening",
+     "time": "22:00",
+     "short": "Sleep",
+     "en": "Sleep. Phone away from the bed.",
+     "km": "គេង។ ដាក់ទូរស័ព្ទឲ្យឆ្ងាយពីគ្រែ។"
+    }
+   ],
+   "tracking": [
+    {
+     "key": "work",
+     "label": "Working hours",
+     "unit": "h",
+     "plan": 8
+    },
+    {
+     "key": "learn",
+     "label": "Learning hours",
+     "unit": "h",
+     "plan": 2
+    },
+    {
+     "key": "deep",
+     "label": "Deep work hours",
+     "unit": "h",
+     "plan": 4
+    },
+    {
+     "key": "focus",
+     "label": "Focus score",
+     "unit": "/10"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "kind": "notes",
+   "num": 13,
+   "title": "END-OF-DAY REVIEW",
+   "km": "ការពិនិត្យចុងថ្ងៃ",
+   "color": "#5A6C93",
+   "fields": [
+    {
+     "key": "well",
+     "label": "What went well?"
+    },
+    {
+     "key": "improve",
+     "label": "What needs improvement?"
+    },
+    {
+     "key": "tomorrow",
+     "label": "Tomorrow's main priority"
+    }
+   ]
+  },
+  {
+   "id": "goals",
+   "kind": "checklist",
+   "weekly": true,
+   "title": "THIS WEEK",
+   "km": "សប្តាហ៍នេះ",
+   "color": "#CD7C2F",
+   "items": [
+    {
+     "id": "a1",
+     "short": "Up at 5:00 on 5 days",
+     "en": "Wake up at 5:00 on at least 5 days this week.",
+     "km": "ក្រោកម៉ោង 5:00 យ៉ាងហោចណាស់ 5 ថ្ងៃ។"
+    },
+    {
+     "id": "a2",
+     "short": "Run on 5 days",
+     "en": "Run on at least 5 days this week.",
+     "km": "រត់យ៉ាងហោចណាស់ 5 ថ្ងៃ។"
+    },
+    {
+     "id": "a3",
+     "short": "Read 100 pages of Second Chance",
+     "en": "Read 100 pages of Second Chance this week.",
+     "km": "អាន Second Chance 100 ទំព័រ។"
+    },
+    {
+     "id": "a4",
+     "short": "Sunday: 100-word summary",
+     "en": "On Sunday, write a 100-word summary in English of what you read.",
+     "km": "ថ្ងៃអាទិត្យ សរសេរសេចក្តីសង្ខេប 100 ពាក្យ។"
+    },
+    {
+     "id": "a5",
+     "short": "Talk to 3 possible customers",
+     "en": "Talk to 3 people who might use one of your startup ideas. Ask about their problem, not your idea.",
+     "km": "និយាយជាមួយមនុស្ស 3 នាក់ដែលអាចប្រើគំនិតរបស់អ្នក។ សួរពីបញ្ហារបស់ពួកគេ មិនមែនពីគំនិតរបស់អ្នកទេ។"
+    },
+    {
+     "id": "a6",
+     "short": "One-page plan for the best idea",
+     "en": "Pick the best idea of the week and write a one-page plan: problem, customer, solution, first test.",
+     "km": "ជ្រើសគំនិតល្អបំផុតប្រចាំសប្តាហ៍ ហើយសរសេរផែនការមួយទំព័រ៖ បញ្ហា អតិថិជន ដំណោះស្រាយ ការសាកល្បងដំបូង។"
+    },
+    {
+     "id": "a7",
+     "short": "Go to one meetup or event",
+     "en": "Go to one tech meetup, workshop or community event, online or in person.",
+     "km": "ចូលរួមការជួបជុំ សិក្ខាសាលា ឬកម្មវិធីសហគមន៍មួយ តាមអនឡាញ ឬផ្ទាល់។"
+    },
+    {
+     "id": "a8",
+     "short": "Post one thing you learned",
+     "en": "Post one thing you learned this week on LinkedIn or Facebook, in English.",
+     "km": "បង្ហោះរឿងមួយដែលអ្នកបានរៀនក្នុងសប្តាហ៍នេះ លើ LinkedIn ឬ Facebook ជាភាសាអង់គ្លេស។"
+    }
+   ]
+  }
+ ],
+ "must_title": "TODAY'S MUST-DO"
+}
