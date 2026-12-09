@@ -1,12 +1,12 @@
 # Studybook
 
-Uddam's study site (GitHub Pages, https://uddamsamrit.github.io/studybook/) and the Telegram bot
+Uddam's study site (Cloudflare Worker `studybook`, https://studybook.samrituddam.com/) and the Telegram bot
 "Samrit Uddam Life". Uddam is a Khmer speaker learning English: write plain, simple English.
 
 ## Layout
 
 ```
-apps/web/     the site; everything here is published (pages, public/, manifest, sw.js)
+apps/web/     the site; published by the Cloudflare Worker (wrangler.jsonc), minus .assetsignore
 apps/bot/     todo_bot.py, the Telegram bot (runs from ~/.studybook-bot, not from here)
 tools/        site builders; they write into apps/web
 ~/.claude/skills/studybook   the studybook skill (/studybook), outside the repo
@@ -40,7 +40,9 @@ and `check_links.py`. Never hand-edit a generated `index.html`: change the JSON 
 - Branch from `dev` (or from the open PR it depends on), push, open a PR into `dev`. Never commit on,
   or push to, `dev` or `main` directly, and never force-push them without Uddam's OK.
 - A QA person tests PRs on `dev`. Put a "How to test" checklist in every PR.
-- `main` is live: `.github/workflows/pages.yml` publishes `apps/web` (Pages source: GitHub Actions).
+- The live site is the Cloudflare Worker in `wrangler.jsonc` (serves `apps/web`). Deploy with `npx wrangler deploy`
+  only from `main` after QA, never from a PR branch. `--dry-run` is fine any time.
+- `apps/web/.assetsignore` keeps drafts off the site: keep `it/interview/` in it.
 - Moving or renaming a page changes its public address: say so in the PR.
 
 ## The bot

@@ -15,7 +15,7 @@ I built this studybook to learn in public: English, IT, and a daily system for m
 
 A free study site with Khmer translations. It's a shelf of books, and each book has its own units. Open it on your phone and add it to your home screen, and it works like an app.
 
-**Open the site: https://uddamsamrit.github.io/studybook/**
+**Open the site: https://studybook.samrituddam.com/**
 
 The books (inside apps/web/):
 
@@ -57,45 +57,45 @@ Each unit is one page with four tabs:
 
 ## Books
 
-### English > The 4 skills · [open](https://uddamsamrit.github.io/studybook/english/skills/)
+### English > The 4 skills · [open](https://studybook.samrituddam.com/english/skills/)
 
 | Skill | What it trains | Units |
 |---|---|---|
-| [Reading](https://uddamsamrit.github.io/studybook/english/skills/reading/) | Read short texts and understand the key words | coming soon |
-| [Listening](https://uddamsamrit.github.io/studybook/english/skills/listening/) | Native audio at a calm speed | coming soon |
-| [Speaking](https://uddamsamrit.github.io/studybook/english/skills/speaking/) | Lines for real conversations | [Introducing yourself](https://uddamsamrit.github.io/studybook/english/skills/speaking/introducing-yourself/) |
-| [Writing](https://uddamsamrit.github.io/studybook/english/skills/writing/) | Clear sentences for messages, emails and reports | coming soon |
+| [Reading](https://studybook.samrituddam.com/english/skills/reading/) | Read short texts and understand the key words | coming soon |
+| [Listening](https://studybook.samrituddam.com/english/skills/listening/) | Native audio at a calm speed | coming soon |
+| [Speaking](https://studybook.samrituddam.com/english/skills/speaking/) | Lines for real conversations | [Introducing yourself](https://studybook.samrituddam.com/english/skills/speaking/introducing-yourself/) |
+| [Writing](https://studybook.samrituddam.com/english/skills/writing/) | Clear sentences for messages, emails and reports | coming soon |
 
-### English > IELTS · [open](https://uddamsamrit.github.io/studybook/english/ielts/)
+### English > IELTS · [open](https://studybook.samrituddam.com/english/ielts/)
 
-A 6-month plan from beginner, 2 hours a day, 6 days a week: [the plan](https://uddamsamrit.github.io/studybook/english/ielts/plan/).
+A 6-month plan from beginner, 2 hours a day, 6 days a week: [the plan](https://studybook.samrituddam.com/english/ielts/plan/).
 The Telegram bot sends today's IELTS plan every morning at 6:30 (write `/ielts` to see it any time).
 The plan lives in `apps/web/english/ielts/plan/plan.json`; rebuild the page with `python tools/build_ielts.py english/ielts/plan`.
 
-### IT > DevOps > Kubernetes: zero to hero · [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/)
+### IT > DevOps > Kubernetes: zero to hero · [open](https://studybook.samrituddam.com/it/devops/kubernetes/)
 
 | Step | Unit | Link |
 |---|---|---|
-| 0 | Kubernetes basics | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/00-basics/) |
-| 1 | Containers and images | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/01-containers/) |
-| 2 | Pods and kubectl | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/02-pods/) |
-| 3 | Deployments and rollouts | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/03-deployments/) |
-| 4 | Services and Ingress | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/04-services/) |
-| 5 | ConfigMaps and Secrets | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/05-config/) |
-| 6 | Volumes and StatefulSets | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/06-storage/) |
-| 7 | Scaling and health checks | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/07-scaling/) |
-| 8 | Helm and namespaces | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/08-helm/) |
-| 9 | Monitoring and debugging | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/09-monitoring/) |
-| 10 | Security and RBAC | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/10-security/) |
-| 11 | CI/CD and GitOps | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/11-production/) |
+| 0 | Kubernetes basics | [open](https://studybook.samrituddam.com/it/devops/kubernetes/00-basics/) |
+| 1 | Containers and images | [open](https://studybook.samrituddam.com/it/devops/kubernetes/01-containers/) |
+| 2 | Pods and kubectl | [open](https://studybook.samrituddam.com/it/devops/kubernetes/02-pods/) |
+| 3 | Deployments and rollouts | [open](https://studybook.samrituddam.com/it/devops/kubernetes/03-deployments/) |
+| 4 | Services and Ingress | [open](https://studybook.samrituddam.com/it/devops/kubernetes/04-services/) |
+| 5 | ConfigMaps and Secrets | [open](https://studybook.samrituddam.com/it/devops/kubernetes/05-config/) |
+| 6 | Volumes and StatefulSets | [open](https://studybook.samrituddam.com/it/devops/kubernetes/06-storage/) |
+| 7 | Scaling and health checks | [open](https://studybook.samrituddam.com/it/devops/kubernetes/07-scaling/) |
+| 8 | Helm and namespaces | [open](https://studybook.samrituddam.com/it/devops/kubernetes/08-helm/) |
+| 9 | Monitoring and debugging | [open](https://studybook.samrituddam.com/it/devops/kubernetes/09-monitoring/) |
+| 10 | Security and RBAC | [open](https://studybook.samrituddam.com/it/devops/kubernetes/10-security/) |
+| 11 | CI/CD and GitOps | [open](https://studybook.samrituddam.com/it/devops/kubernetes/11-production/) |
 
 Old links (before the move to categories) no longer work: use the links above.
 
-An AI can read every unit as text from the feed: [feed.xml](https://uddamsamrit.github.io/studybook/feed.xml).
+An AI can read every unit as text from the feed: [feed.xml](https://studybook.samrituddam.com/feed.xml).
 
 ## Samrit Uddam Life
 
-The system for my life: one daily dashboard on the site ([open](https://uddamsamrit.github.io/studybook/life/todo/)) and in a Telegram bot.
+The system for my life: one daily dashboard on the site ([open](https://studybook.samrituddam.com/life/todo/)) and in a Telegram bot.
 It covers the top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, a startup idea a day, new people and community,
 a timed plan from 5:00 to 22:00 with time tracking, and an end-of-day review. The bot posts it at 5:00, reminds me at 21:30, and keeps
 the history for /today, /week, /month and /year. The list lives in `apps/web/life/todo/todo.json`; the bot is `apps/bot/todo_bot.py` (see `apps/bot/README.md`).
@@ -127,7 +127,7 @@ python tools/gen_audio.py <book>/<unit>    # native voice (edge-tts) -> audio/
 python tools/render_unit.py <book>/<unit>  # the unit page          -> index.html
 python tools/build_stations.py             # every book page and the homepage
 python tools/build_feed.py                 # feed.xml
-git push, PR into dev, QA, merge to main   # the Pages Action publishes apps/web
+git push, PR into dev, QA, merge to main   # then: npx wrangler deploy (publishes apps/web)
 ```
 
 Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `python -m pip install -r tools/requirements.txt` (only `edge-tts`, for audio; `build_images.py` also needs Chrome). The bot needs no packages: `apps/bot/requirements.txt` is empty on purpose, so it starts on any Mac with plain Python.
@@ -137,9 +137,9 @@ Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`
 ```
 studybook/
 ├── .claude/skills/studybook/   the studybook skill (local only, not in git)
-├── .github/workflows/pages.yml publishes apps/web to GitHub Pages on every push to main
+├── wrangler.jsonc              the Cloudflare Worker that serves apps/web at studybook.samrituddam.com
 ├── apps/
-│   ├── web/                    the study site (everything here is served)
+│   ├── web/                    the study site (served, except what apps/web/.assetsignore lists)
 │   │   ├── index.html          homepage: one "station" per book
 │   │   ├── <book>/book.json    a book or category: title, Khmer title, description, order
 │   │   ├── <book>/<unit>/      one unit: unit.json, draw.py, index.html, img/, audio/
