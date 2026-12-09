@@ -10,8 +10,8 @@ made by build_todo.py). Books can nest as deep as needed:
 
     index.html                              the top-level books
     english/index.html                      English: Reading, Listening, Speaking, Writing
-    english/speaking/index.html             the Speaking units
-    english/speaking/<unit>/index.html      a unit page (render_unit.py)
+    english/skills/speaking/index.html      the Speaking units
+    english/skills/speaking/<unit>/index.html  a unit page (render_unit.py)
 
 Units that sit directly under the site root (no book) are listed on the root page too.
 A book.json with "draft": true is left out (with everything inside it) until you remove the flag.
@@ -30,8 +30,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from romanize import romanize  # noqa: E402
 import sitecfg  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, 'tools', 'hub_template.html')
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
+TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hub_template.html')
 CFG = sitecfg.load()
 
 
@@ -81,7 +81,7 @@ def all_units(b):
 
 def stop(i, key, href, title, sub, line, meta, lang, new=False):
     tag = '<span class="tag new" hidden>NEW</span>' if new else ''
-    return (f'    <li class="stop" data-unit="{e(key)}" data-en="{e(sub)}">\n'
+    return (f'    <li class="stop" data-unit="{e(key)}" data-en="{e(sub)}" style="--i:{i}">\n'
             f'      <a class="station" href="{e(href)}">\n'
             f'        <span class="st-top"><span class="badge">{i + 1:02d}</span>{tag}</span>\n'
             f'        <p class="st-ko" lang="{e(lang)}"><span class="mk">{t(title)}</span><span class="only-en">{e(sub)}</span></p>\n'
@@ -91,17 +91,28 @@ def stop(i, key, href, title, sub, line, meta, lang, new=False):
             f'    </li>\n')
 
 
+def plural(n, word):
+    return f'<span><b>{n}</b> {word}{"s" if n != 1 else ""}</span>'
+
+
+def all_pages(b):
+    return [s for s in b['books'] if s.get('page')] + [p for s in b['books'] if not s.get('page') for p in all_pages(s)]
+
+
 def book_stop(i, b, href):
     if b.get('page'):
         return stop(i, b['id'], href, b['title'], b.get('title_km', ''), b.get('description', ''), f'<span>{e(b.get("meta", ""))}</span>', CFG.get('lang', 'en'))
-    us = all_units(b)
-    if not us:
-        meta = '<span>Coming soon</span>'
-    else:
-        meta = (f'<span><b>{len(us)}</b> unit{"s" if len(us) != 1 else ""}</span>'
-                f'<span><b>{sum(counts(u)[0] for u in us)}</b> cards</span><span><b>{sum(counts(u)[2] for u in us)}</b> words</span>')
-    if b['books']:
-        meta = f'<span><b>{len(b["books"])}</b> sections</span>' + meta
+    us, pages = all_units(b), all_pages(b)
+    sections = [s for s in b['books'] if not s.get('page')]
+    meta = plural(len(sections), 'section') if sections else ''
+    if us:
+        meta += plural(len(us), 'unit') + plural(sum(counts(u)[0] for u in us), 'card') + plural(sum(counts(u)[2] for u in us), 'word')
+    if pages and not us and len(pages) == 1:
+        meta += f'<span><b>{e(pages[0]["title"])}</b></span><span>{e(pages[0].get("meta", ""))}</span>'
+    elif pages:
+        meta += plural(len(pages), 'page')
+    if not us and not pages:
+        meta += '<span>Coming soon</span>'
     return stop(i, b['id'], href, b['title'], b.get('title_km', ''), b.get('description', ''), meta, CFG.get('lang', 'en'))
 
 
@@ -114,7 +125,30 @@ def unit_stop(i, u, href, new):
                 meta, sitecfg.lang_of(u)['code'], new)
 
 
-def page(b, parent_title):
+def seo(s, b, rel, crumbs):
+    site = CFG.get('url', '')
+    url = site + (rel + '/' if rel else '')
+    name = CFG.get('title', 'Studybook')
+    title = f'{b["title"]} · {name}' if rel else name
+    desc = b.get('description') or CFG.get('description', '')
+    if rel and b.get('title_km') and b['title_km'] != b['title']:
+        desc = f'{desc} ({b["title_km"]})'
+    for prop, val in (('og:title', title), ('og:description', desc), ('og:url', url)):
+        s = re.sub(rf'<meta property="{prop}" content="[^"]*">', lambda m: f'<meta property="{prop}" content="{e(val)}">', s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{e(desc)}">', s, count=1)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{e(url)}">', s, count=1)
+    s = re.sub(r'<meta property="og:image" content="[^"]*">', lambda m: f'<meta property="og:image" content="{e(site)}og/home.png">', s, count=1)
+    if rel:
+        items = [{'@type': 'ListItem', 'position': n + 1, 'name': t_, 'item': u_} for n, (t_, u_) in enumerate(crumbs + [(b['title'], url)])]
+        data = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}
+    else:
+        data = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': name, 'url': url, 'description': desc,
+                'inLanguage': ['en', 'km'], 'author': {'@type': 'Person', 'name': 'Samrit Uddam', 'url': 'https://samrituddam.com/'}}
+    ld = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    return s.replace('</head>', f'<script type="application/ld+json">{ld}</script>\n</head>', 1)
+
+
+def page(b, parent_title, crumbs=None):
     rel = b['id']
     depth = rel.count('/') + 1 if rel else 0
     up = '../' * depth
@@ -128,16 +162,24 @@ def page(b, parent_title):
     s = io.open(TEMPLATE, encoding='utf-8').read()
     if depth:  # this page sits inside a book folder: point its own links back at the site root
         s = re.sub(r'((?:href|src)=")(?!https?:|#|mailto:|data:|/|\.\./)', lambda m: m.group(1) + up, s)
+        s = s.replace("register('sw.js')", f"register('{up}sw.js', {{scope: '{up}'}})")
         s = s.replace('<h1>', f'<a class="books-back" href="../">&larr; {e(parent_title)}</a>\n      <h1>', 1)
         s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(b["title"])} · {e(CFG.get("title", ""))}</title>', s, count=1)
         s = re.sub(r'<h1>.*?</h1>', lambda m: f'<h1>{e(b["title"])}</h1>', s, count=1)
     head = ('All books', 'Tap a book to see what is inside') if not depth else \
-        (f'{b["title"]} · {len(b["books"])} sections', 'Tap a section') if b['books'] and not b['units'] else \
-        (f'{b["title"]} · {len(b["units"])} units', 'Tap a station to study')
+        (f'{b["title"]} · {len(b["books"])} section{"s" if len(b["books"]) != 1 else ""}', 'Tap a section') if b['books'] and not b['units'] else \
+        (f'{b["title"]} · {len(b["units"])} unit{"s" if len(b["units"]) != 1 else ""}', 'Tap a station to study')
     s = re.sub(r'<div class="line-h"><h2>.*?</h2><span>.*?</span></div>',
                lambda m: f'<div class="line-h"><h2>{e(head[0])}</h2><span>{e(head[1])}</span></div>', s, count=1)
     s = s.replace('</style>', '.books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}\n</style>', 1)
     s = s.replace('<body>', f'<body data-path="{e(rel)}">', 1)
+    crumbs = crumbs if crumbs is not None else []
+    us = all_units(b)
+    figures = [(len([x for x in b['books'] if not x.get('page')]) or None, 'books' if not rel else 'sections'), (len(us), 'units'),
+               (sum(counts(u)[0] for u in us), 'picture cards'), (sum(counts(u)[2] for u in us), 'words')]
+    tiles = ''.join(f'<div style="--i:{n}"><b>{v}</b><span>{lab}</span></div>' for n, (v, lab) in enumerate((v, l) for v, l in figures if v))
+    s = s.replace('<div class="stats" id="stats"></div>', f'<div class="stats" id="stats">{tiles}</div>', 1)
+    s = seo(s, b, rel, crumbs)
     s, n = re.subn(r'(<ol class="line" id="line">\n).*?(    <li class="stop next">)', lambda m: m.group(1) + ''.join(stops) + m.group(2), s, flags=re.S)
     assert n == 1, 'station list not found in hub_template.html'
     if not b['units'] and not b['books']:
@@ -145,7 +187,11 @@ def page(b, parent_title):
     if first:  # "Start here" points at the first station until the learner opens a unit
         s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + e(child(first[0]) + '/'), s, count=1)
         s = re.sub(r'<p class="title" id="nowTitle">.*?</p>',
-                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span>{e(first[2])}</span></p>', s, count=1)
+                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span class="sub">{e(first[2])}</span></p>', s, count=1)
+    else:
+        s = s.replace('<section class="now" aria-label="Continue studying">', '<section class="now" aria-label="Continue studying" hidden>', 1)
+        s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + '../', s, count=1)
+        s = re.sub(r'<p class="title" id="nowTitle">.*?</p>', '<p class="title" id="nowTitle"></p>', s, count=1, flags=re.S)
     # "You are here" works at every level: a unit inside a book lights up that book, and Continue opens the unit
     s = s.replace("if(s.dataset.unit===last)here=s;", "if(s.dataset.unit===last||(last&&last.indexOf(s.dataset.unit+'/')===0))here=s;")
     s = s.replace("var pos=get('sb:pos:'+here.dataset.unit,null);", "var pos=get('sb:pos:'+last,null);")
@@ -156,7 +202,7 @@ def page(b, parent_title):
     for sb in b['books']:
         if sb.get('page'):
             continue
-        page(sb, b['title'] if depth else 'All books')
+        page(sb, b['title'] if depth else 'All books', crumbs + [(b['title'] if rel else CFG.get('title', 'Studybook'), CFG.get('url', '') + (rel + '/' if rel else ''))])
 
 
 def main():

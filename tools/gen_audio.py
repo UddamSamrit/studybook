@@ -20,7 +20,7 @@ import edge_tts
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitecfg  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 
 def main():

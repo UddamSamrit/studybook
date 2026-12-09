@@ -3,7 +3,7 @@
 
     python tools/render_unit.py korean-funeral-visit
 
-The page links the shared ../assets/line.css, unit.css and unit.js, so every unit has the same
+The page links the shared ../public/assets/line.css, unit.css and unit.js, so every unit has the same
 look and behaviour. Audio and images stay as files beside the page (audio/, img/).
 """
 import html
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from romanize import romanize  # noqa: E402
 import sitecfg as SITECFG  # noqa: E402  (tools/sitecfg.py: title, web address, study language)
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 
 def e(s):
@@ -99,6 +99,16 @@ def cplay(au, n, cls):
     return (f'<button class="{cls}" type="button" data-au="{e(au)}" aria-label="Listen to card {n}">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/>'
             '<path class="i-stop" d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" fill="currentColor"/></svg></button>')
+
+
+def unit_ld(u):
+    data = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{u["title_ko"]} · {u["title_en"]}',
+            'description': u.get('description', u['title_en']), 'url': f'{SITE}{u["slug"]}/', 'image': f'{SITE}og/{u["slug"]}.png',
+            'inLanguage': [LANG['code'], 'km'], 'learningResourceType': 'Flashcards', 'isAccessibleForFree': True,
+            'author': {'@type': 'Person', 'name': 'Samrit Uddam', 'url': 'https://samrituddam.com/'}}
+    if u.get('published'):
+        data['datePublished'] = u['published']
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
 def render(u):
@@ -239,6 +249,8 @@ def render(u):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(u["title_ko"])} · {e(u["title_en"])} · {e(CFG["short"])}</title>
 <meta name="description" content="{e(u.get("description", u["title_en"]))}">
+<link rel="canonical" href="{SITE}{e(u["slug"])}/">
+{unit_ld(u)}
 <meta name="theme-color" content="#1C2A4A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(CFG["title"])}">
@@ -251,22 +263,22 @@ def render(u):
 <meta property="og:image:alt" content="{e(u["title_ko"])} · {e(u["title_en"])}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{R}manifest.webmanifest">
-<link rel="icon" href="{R}icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="{R}icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{R}icons/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="120x120" href="{R}icons/apple-touch-icon-120.png">
-<link rel="apple-touch-icon" sizes="152x152" href="{R}icons/apple-touch-icon-152.png">
-<link rel="apple-touch-icon" sizes="167x167" href="{R}icons/apple-touch-icon-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="{R}icons/apple-touch-icon.png">
+<link rel="icon" href="{R}public/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{R}public/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{R}public/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{R}public/icons/apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="{R}public/icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="{R}public/icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{R}public/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="{e(CFG["short"])}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/line.css?{V}">
-<link rel="stylesheet" href="{R}assets/unit.css?{V}">
-<script src="{R}assets/script.js?{V}"></script>
+<link rel="preload" href="{R}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{R}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{R}public/assets/fonts.css">
+<link rel="stylesheet" href="{R}public/assets/line.css?{V}">
+<link rel="stylesheet" href="{R}public/assets/unit.css?{V}">
+<script src="{R}public/assets/script.js?{V}"></script>
 </head>
 <body data-unit="{e(u["slug"])}" data-root="{R}">
 <header class="usign">
@@ -306,7 +318,7 @@ def render(u):
           <p class="keys"><kbd>Space</kbd> listen · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> show text</p>
         </div>
       </section>
-      <div class="cards" role="list" aria-label="All lines">{"".join(ch)}</div>
+      <div class="cards" role="group" aria-label="All lines">{"".join(ch)}</div>
     </div>
     {credit}
   </section>
@@ -362,7 +374,7 @@ def render(u):
   </div>
 </section>
 
-<script src="{R}assets/unit.js?{V}" defer></script>
+<script src="{R}public/assets/unit.js?{V}" defer></script>
 </body>
 </html>
 '''

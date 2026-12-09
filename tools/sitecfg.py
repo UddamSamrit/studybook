@@ -12,7 +12,7 @@ import os
 import re
 import subprocess
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 # Study languages. "name" is how the language writes its own name (the text switch shows it),
 # "voice" is the free edge-tts neural voice used by gen_audio.py.

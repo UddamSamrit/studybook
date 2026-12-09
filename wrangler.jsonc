@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "studybook",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/web",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "studybook.samrituddam.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "previews": {}
+}
