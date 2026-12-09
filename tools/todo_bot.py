@@ -12,8 +12,10 @@ Settings come from ~/.studybook-bot/config.env (never from this public repo):
     MORNING_HOUR=5                      the dashboard is posted at this hour
     EVENING_TIME=21:30                  the end-of-day review reminder is posted at this time
     TODO_URL=https://.../todo.json      optional: where the list lives (default: the live site)
+    IELTS_TIME=06:30                    the daily IELTS study plan is posted at this time
+    IELTS_URL=https://.../plan.json     optional: the IELTS plan (default: the live site)
 
-The dashboard is english/todo/todo.json on the site (the page and the bot always match). It has
+The dashboard is life/todo/todo.json on the site (the page and the bot always match). It has
 10 sections: top 3 priorities, work, learning, personal projects, follow-up, blockers, achievements,
 daily progress, a timed plan with time tracking, and an end-of-day review, plus goals for the week.
 
@@ -23,7 +25,7 @@ What you write in the group (plain text, or reply to the bot):
     follow / waiting / review / issue / reason / next / well / improve / tomorrow <text>
     win <text>            add an achievement  clear <word> remove what you wrote today
     work 7.5  learn 1.5  deep 4  focus 8      time tracking for today
-    /todo  /today /week /month /year  /history  /log  /help
+    /todo  /today /week /month /year  /history  /log  /ielts  /help
 
 Plain messages reach the bot only if it is a group admin (Telegram privacy mode); commands and
 replies to the bot always work. Everything is kept in ~/.studybook-bot/history.db.
@@ -53,10 +55,14 @@ CHAT = int(CFG['TELEGRAM_CHAT_ID'])
 TZ = ZoneInfo(CFG.get('TZ_NAME', 'Asia/Phnom_Penh'))
 MORNING = int(CFG.get('MORNING_HOUR', '5'))
 EVENING = CFG.get('EVENING_TIME', '21:30')
-TODO_URL = CFG.get('TODO_URL', 'https://uddamsamrit.github.io/studybook/english/todo/todo.json')
+BASE_URL = 'https://uddamsamrit.github.io/studybook/'
+TODO_URL = CFG.get('TODO_URL', BASE_URL + 'life/todo/todo.json')
 SITE_URL = TODO_URL.rsplit('/', 1)[0] + '/'
+IELTS_URL = CFG.get('IELTS_URL', BASE_URL + 'english/ielts/plan/plan.json')
+IELTS_TIME = CFG.get('IELTS_TIME', '06:30')
 API = f'https://api.telegram.org/bot{TOKEN}/'
 CACHE = os.path.join(HOME, 'todo.json')
+IELTS_CACHE = os.path.join(HOME, 'ielts.json')
 
 db = sqlite3.connect(os.path.join(HOME, 'history.db'))
 db.executescript('''
@@ -90,6 +96,18 @@ def api(method, **params):
 
 
 # ---------------------------------------------------------------- the dashboard definition
+def fetch_json(url, cache):
+    """A JSON file from the live site, saved here too; the saved copy is used when offline."""
+    try:
+        with urllib.request.urlopen(url + '?t=' + str(int(time.time())), timeout=20) as r:
+            data = json.load(r)
+        io.open(cache, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False))
+        return data
+    except Exception as e:  # offline or not deployed yet: keep the last good copy
+        log('fetch failed, using cache:', url, e)
+        return json.load(io.open(cache, encoding='utf-8'))
+
+
 _todo = {'at': 0, 'data': None}
 
 
@@ -97,13 +115,7 @@ def todo():
     """The dashboard from the live site (refreshed every 10 minutes), else the last copy saved here."""
     if _todo['data'] and time.time() - _todo['at'] < 600:
         return _todo['data']
-    try:
-        with urllib.request.urlopen(TODO_URL + '?t=' + str(int(time.time())), timeout=20) as r:
-            data = json.load(r)
-        io.open(CACHE, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False))
-    except Exception as e:  # offline or not deployed yet: keep the last good copy
-        log('todo fetch failed, using cache:', e)
-        data = json.load(io.open(CACHE, encoding='utf-8'))
+    data = fetch_json(TODO_URL, CACHE)
     items = {}
     for g in data['groups']:
         for it in g.get('items', []):
@@ -631,6 +643,44 @@ def view(name):
     return group_view(name)
 
 
+# ---------------------------------------------------------------- IELTS
+def ielts_view(day=None):
+    """Today's IELTS plan (english/ielts/plan/plan.json): the month, the 2-hour schedule, the weekly checklist."""
+    p = fetch_json(IELTS_URL, IELTS_CACHE)
+    day = day or now().date()
+    start = dt.date.fromisoformat(p['start'])
+    page = IELTS_URL.rsplit('/', 1)[0] + '/'
+    kb = {'inline_keyboard': [[{'text': 'Open the IELTS plan', 'url': page}, {'text': 'Dashboard', 'callback_data': 'home'}]]}
+    days = (day - start).days
+    if days < 0:
+        return f'<b>IELTS</b>\nYour 6-month plan starts on {start:%A %d %B}. Open it once to read month 1.', kb
+    total = p.get('months_total', 6)
+    m = p['months'][min(total, days // 30 + 1) - 1]
+    study = sum((start + dt.timedelta(days=i)).weekday() != 6 for i in range(days + 1))
+    out = [f'<b>IELTS  Month {m["n"]} of {total}: {esc(m["title"])}</b>  ({esc(m["level"])})',
+           f'Goal this month: {esc(m.get("band", ""))}.  Final goal: {esc(p.get("target", "Band 9.0"))}', LINE]
+    if days >= total * 30:
+        out.append('The 6 months are done. Take a full mock test, then follow the road to Band 9.0 on the plan page.')
+    if day.weekday() == 6:
+        out += [f'{day:%A %d %B}: rest day.', esc(p.get('sunday', '')), '', '<b>This week, how did you do?</b>']
+        out += [f'- {esc(w)}' for w in p['weekly']]
+        out += ['', 'Ask Claude for a short English test on this week\'s words.']
+        return '\n'.join(out), kb
+    mins = sum(x['min'] for x in p['daily'])
+    h, r = divmod(mins, 60)
+    out += [f'Study day {study}  ({day:%A %d %B})', '', f'<b>Today: {h} hours' + (f' {r} min' if r else '') + '</b>']
+    out += [f'<code>{x["min"]:>2} min  {x["skill"]:<9}</code> {esc(x["do"])}' for x in p['daily']]
+    out += ['', '<b>This month</b>'] + [f'- {esc(g)}' for g in m['goals']]
+    if study == 1 and p.get('day1'):
+        d1 = p['day1']
+        out += ['', '<b>Day 1 lesson: 10 words</b>'] + [f'{esc(w["en"])} - {esc(w["km"])}' for w in d1['words']]
+        out += ['', f'<b>Grammar: {esc(d1["grammar"])}</b>'] + [esc(x) for x in d1['lines']] + [esc(d1['speaking'])]
+    if day.weekday() == 0:
+        out += ['', '<b>This week</b>'] + [f'[ ] {esc(w)}' for w in p['weekly']]
+    out += ['', f'<i>{esc(p.get("rule", ""))}</i>']
+    return fit(out), kb
+
+
 # ---------------------------------------------------------------- sending and commands
 def say(text, kb=None, reply_to=None):
     p = dict(chat_id=CHAT, text=text, parse_mode='HTML', disable_web_page_preview=True)
@@ -674,7 +724,8 @@ HELP = '\n'.join([
     '<code>work 7.5</code>  <code>learn 1.5</code>  <code>deep 4</code>  <code>focus 8</code>', '',
     '<b>See your progress</b>',
     '/todo  the dashboard', '/today  /week  /month  /year  what you finished',
-    '/history  the last 14 days', '/ideas  every startup idea', '/people  everyone you met', '/log  the latest ticks'])
+    '/history  the last 14 days', '/ideas  every startup idea', '/people  everyone you met', '/log  the latest ticks',
+    '/ielts  today\'s IELTS study plan (also sent every day at {ielts})'])
 
 
 def mark(codes, value, who, reply_to):
@@ -729,6 +780,8 @@ def handle_text(m):
     rest = words[1:]
     body = text.split(None, 1)[1].strip() if len(words) > 1 else ''
     to_bot = (m.get('reply_to_message') or {}).get('from', {}).get('is_bot')
+    if head in ('weight', 'kg'):
+        return health_weight(body, mid)
     if head in ('done', 'doing', 'undo'):
         value = {'done': DONE, 'doing': DOING, 'undo': 0}[head]
         return mark(rest, value, who, mid) if rest else say(f'Which task? For example <code>{head} W1</code>.', reply_to=mid)
@@ -804,8 +857,48 @@ def handle_text(m):
     if head == 'people':
         t, kb = people_view()
         return say(t, kb)
+    if head == 'ielts':
+        t, kb = ielts_view()
+        return say(t, kb)
     if head == 'help':
-        return say(HELP.format(evening=EVENING))
+        return say(HELP.format(evening=EVENING, ielts=IELTS_TIME))
+
+
+# Health reminders (health-check/health.sh) send Done / Not yet buttons with
+# data "h:done|meal_Lunch". This bot owns the Telegram updates, so it saves them.
+HEALTH_STATE = os.path.expanduser('~/Library/Application Support/health/state')
+HEALTH_LOG = os.path.expanduser('~/Library/Logs/health-history.log')
+HEALTH_WEIGHT = os.path.expanduser('~/Library/Logs/health-weight.log')
+
+
+def health_tap(q, msg, data):
+    """Save a Health answer quietly and remove the buttons (the 22:00 report shows it)."""
+    answer, _, kind = data.partition('|')
+    if answer in ('done', 'not') and re.fullmatch(r'[A-Za-z0-9_]+', kind):
+        with io.open(HEALTH_LOG, 'a', encoding='utf-8') as f:
+            f.write(f"{now():%Y-%m-%d %H:%M} {kind.replace('meal_', '')} {'DONE' if answer == 'done' else 'NOT'}\n")
+        again = os.path.join(HEALTH_STATE, 'again_' + kind)
+        if answer == 'done':
+            if os.path.exists(again):
+                os.remove(again)
+        else:  # ask again in 15 minutes
+            os.makedirs(HEALTH_STATE, exist_ok=True)
+            with open(again, 'w') as f:
+                f.write(str(int(time.time()) + 15 * 60))
+    api('editMessageReplyMarkup', chat_id=CHAT, message_id=msg['message_id'], reply_markup={'inline_keyboard': []})
+    return api('answerCallbackQuery', callback_query_id=q['id'])
+
+
+def health_weight(raw, mid):
+    try:
+        kg = float(raw.lower().replace('kg', '').replace(',', '.'))
+    except ValueError:
+        kg = 0
+    if not 30 <= kg <= 250:
+        return say('Write your weight like this: <code>/weight 89.5</code>', reply_to=mid)
+    with io.open(HEALTH_WEIGHT, 'a', encoding='utf-8') as f:
+        f.write(f'{today_iso()} {kg:g}\n')
+    return say(f'Saved: {kg:g} kg.', reply_to=mid)
 
 
 def handle(u):
@@ -816,6 +909,8 @@ def handle(u):
             return api('answerCallbackQuery', callback_query_id=q['id'], text='This bot only works in its group.')
         who = q['from'].get('first_name') or q['from'].get('username') or 'someone'
         data = q.get('data', '')
+        if data.startswith('h:'):
+            return health_tap(q, msg, data[2:])
         note_ = ''
         target = data
         if data.startswith('t:'):
@@ -867,17 +962,29 @@ def main():
         {'command': 'history', 'description': 'The last 14 days'},
         {'command': 'ideas', 'description': 'Every startup idea you saved'},
         {'command': 'people', 'description': 'Everyone you met'},
+        {'command': 'ielts', 'description': "Today's IELTS study plan"},
+        {'command': 'weight', 'description': 'Save your weight, e.g. /weight 89.5'},
         {'command': 'help', 'description': 'How this bot works'}])
     db.execute("INSERT OR IGNORE INTO meta VALUES ('since', ?)", (today_iso(),))
     db.commit()
     eh, em = (int(x) for x in EVENING.split(':'))
+    ih, im = (int(x) for x in IELTS_TIME.split(':'))
     offset = int((db.execute("SELECT v FROM meta WHERE k='offset'").fetchone() or ['0'])[0])
-    log('bot running for chat', CHAT, f'dashboard at {MORNING}:00, review at {EVENING}')
+    log('bot running for chat', CHAT, f'dashboard at {MORNING}:00, IELTS at {IELTS_TIME}, review at {EVENING}')
     while True:
         try:
             if due('morning', MORNING) and send_home(greet=True).get('ok'):
                 sent('morning')
                 log('morning dashboard sent')
+            if due('ielts', ih, im):
+                try:
+                    t, kb = ielts_view()
+                except Exception as e:  # no plan yet (not deployed, no copy saved): try again next loop
+                    log('ielts plan missing', repr(e))
+                    t = None
+                if t and say(t, kb).get('ok'):
+                    sent('ielts')
+                    log('ielts plan sent')
             if due('evening', eh, em):
                 t, kb = review_prompt()
                 if say(t, kb).get('ok'):
