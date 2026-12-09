@@ -30,7 +30,6 @@ def seo_head(cfg, rel, title, desc, data=None):
 
 
 def layout_css(mode='grid'):
-    """mode "grid": sections in two even columns on desktop; "columns": a masonry of two columns."""
     delays = ''.join(f'main>section:nth-of-type({n + 1}){{animation-delay:{.08 + min(n, 8) * .06:.2f}s}}\n' for n in range(12))
     desk = ('main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}\n'
             '  main>section{margin:0!important}\n  main>.wide,main>p{grid-column:1/-1}\n') if mode == 'grid' else \

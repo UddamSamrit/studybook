@@ -29,11 +29,13 @@ python tools/build_todo.py life/todo           dashboard page from todo.json
 python tools/build_ielts.py english/ielts/plan IELTS page from plan.json
 python tools/build_stations.py                 every book page and the homepage
 python tools/build_feed.py                     feed.xml
+python tools/build_sitemap.py                  sitemap.xml and robots.txt
+python tools/build_images.py                   PNG icons and og/ share images (needs Chrome)
 python tools/check_links.py                    must say 0 broken before a PR
 ```
 
-After changing content, rebuild what it touches, then run `build_stations.py`, `build_feed.py`
-and `check_links.py`. Never hand-edit a generated `index.html`: change the JSON or the builder.
+After changing content, rebuild what it touches, then run `build_stations.py`, `build_feed.py`,
+`build_sitemap.py` and `check_links.py`. Never hand-edit a generated `index.html`: change the JSON or the builder.
 
 ## Git and QA (always)
 
@@ -43,6 +45,8 @@ and `check_links.py`. Never hand-edit a generated `index.html`: change the JSON 
 - The live site is the Cloudflare Worker in `wrangler.jsonc` (serves `apps/web`). Deploy with `npx wrangler deploy`
   only from `main` after QA, never from a PR branch. `--dry-run` is fine any time.
 - `apps/web/.assetsignore` keeps drafts off the site: keep `it/interview/` in it.
+- `apps/web/_headers` sets the security and cache headers. A new outside script, font or image host must be
+  added to its Content-Security-Policy, or the browser blocks it.
 - Moving or renaming a page changes its public address: say so in the PR.
 
 ## The bot

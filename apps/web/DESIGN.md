@@ -4,7 +4,7 @@ World: **Seoul Metro wayfinding.** The notebook is a subway line, each unit a st
 commute. Recorded 2026-11-05 from the built homepage (`index.html`, `assets/line.css`).
 Product truth lives in PRODUCT.md; this file holds visual decisions only.
 
-## Tokens (`assets/line.css`)
+## Tokens (`public/assets/line.css`)
 
 | Role | Light | Dark | Use |
 |---|---|---|---|
@@ -22,7 +22,9 @@ Product truth lives in PRODUCT.md; this file holds visual decisions only.
 
 Radius `--r` 14px for rows and panels, 10 to 12px for buttons, 7px for badges.
 Shadows are soft and offset (`--shadow`, `--shadow-up` on hover). No hard offset shadows.
-Motion: `--ease-out` cubic-bezier(.16,1,.3,1); everything off under reduced motion.
+Motion: `--ease-out` cubic-bezier(.16,1,.3,1). Cards rise in one after another (`--i` sets the order, max 8 steps);
+the line grows down; hover lifts a card 3px. The page title and the first section never animate, so the page
+shows at once. Everything is off under reduced motion.
 
 ## Type
 
@@ -44,7 +46,13 @@ station title 1.32rem 800; body 0.9rem; meta 0.8rem with tabular numerals.
 
 ## Rules
 
-- Phone first: 390px is the design width; content column max 640px; safe-area insets respected.
+- Phone first: 390px is the design width; safe-area insets respected.
+- Widths: one column up to 1023px (max 760px). From 1024px the page is 1160px wide (1240px from 1440px):
+  book pages put Start here, the numbers and the footer in a sticky left column next to the line; the
+  IELTS and dashboard pages show their sections in two columns (shared CSS in `tools/pagekit.py`).
+- Fonts are served from `public/fonts` (Gothic A1 latin, Noto Sans Khmer), never from Google, so the
+  security policy in `_headers` can stay `'self'` only.
+- Every page has a canonical link, Open Graph tags and JSON-LD; `og/` holds the share images.
 - Light and dark both follow the system setting.
 - No eyebrow labels, gradient text, glass, emoji or unicode icons; icons are drawn SVG strokes.
 - Unit pictures are flat 2D object drawings (PRODUCT.md brand commitment).
