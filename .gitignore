@@ -4,8 +4,8 @@ __pycache__/
 
 # ------------------------------------------------------------------
 # Secrets: this repo is PUBLIC. Never commit tokens, keys or passwords.
-# The Telegram bot reads its token from ~/.studybook-bot/config.env,
-# outside this folder. These rules stop a copy from being pushed by mistake.
+# The Telegram bot reads its token from .env (root) or ~/.studybook-bot/config.env.
+# These rules stop a copy from being pushed by mistake.
 # ------------------------------------------------------------------
 .env
 .env.*
