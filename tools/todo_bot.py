@@ -103,7 +103,7 @@ def fetch_json(url, cache):
             data = json.load(r)
         io.open(cache, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False))
         return data
-    except Exception as e:  # offline or not deployed yet: keep the last good copy
+    except Exception as e:
         log('fetch failed, using cache:', url, e)
         return json.load(io.open(cache, encoding='utf-8'))
 
@@ -643,7 +643,6 @@ def view(name):
     return group_view(name)
 
 
-# ---------------------------------------------------------------- IELTS
 def ielts_view(day=None):
     """Today's IELTS plan (english/ielts/plan/plan.json): the month, the 2-hour schedule, the weekly checklist."""
     p = fetch_json(IELTS_URL, IELTS_CACHE)
@@ -864,8 +863,6 @@ def handle_text(m):
         return say(HELP.format(evening=EVENING, ielts=IELTS_TIME))
 
 
-# Health reminders (health-check/health.sh) send Done / Not yet buttons with
-# data "h:done|meal_Lunch". This bot owns the Telegram updates, so it saves them.
 HEALTH_STATE = os.path.expanduser('~/Library/Application Support/health/state')
 HEALTH_LOG = os.path.expanduser('~/Library/Logs/health-history.log')
 HEALTH_WEIGHT = os.path.expanduser('~/Library/Logs/health-weight.log')
@@ -881,7 +878,7 @@ def health_tap(q, msg, data):
         if answer == 'done':
             if os.path.exists(again):
                 os.remove(again)
-        else:  # ask again in 15 minutes
+        else:
             os.makedirs(HEALTH_STATE, exist_ok=True)
             with open(again, 'w') as f:
                 f.write(str(int(time.time()) + 15 * 60))
@@ -979,7 +976,7 @@ def main():
             if due('ielts', ih, im):
                 try:
                     t, kb = ielts_view()
-                except Exception as e:  # no plan yet (not deployed, no copy saved): try again next loop
+                except Exception as e:
                     log('ielts plan missing', repr(e))
                     t = None
                 if t and say(t, kb).get('ok'):
