@@ -30,8 +30,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from romanize import romanize  # noqa: E402
 import sitecfg  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, 'tools', 'hub_template.html')
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
+TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hub_template.html')
 CFG = sitecfg.load()
 
 

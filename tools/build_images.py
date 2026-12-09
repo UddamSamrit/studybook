@@ -20,7 +20,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitecfg  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 CFG = sitecfg.load()
 ANY = [48, 72, 96, 128, 144, 152, 192, 256, 384, 512, 1024]
 MASK = [48, 72, 96, 128, 192, 384, 512]

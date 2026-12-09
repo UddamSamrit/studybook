@@ -1,11 +1,26 @@
 # Uddam's Studybook
 
+## About me
+
+**Samrit Uddam** · software developer from Cambodia
+
+- Software developer at Wintex Mega Plus, and CTO of SOCHEATAAI
+- Khmer is my first language; I am learning English every day, aiming for **IELTS Band 9.0**
+- Learning DevOps and Kubernetes, and building startup ideas on the side
+- Website: [samrituddam.com](https://samrituddam.com/) · GitHub: [@UddamSamrit](https://github.com/UddamSamrit)
+
+I built this studybook to learn in public: English, IT, and a daily system for my life.
+
+## The site
+
 A free study site with Khmer translations. It's a shelf of books, and each book has its own units. Open it on your phone and add it to your home screen, and it works like an app.
 
 **Open the site: https://uddamsamrit.github.io/studybook/**
 
+The books (inside apps/web/):
+
 ```
-studybook/
+apps/web/
 ├── life/
 │   └── todo/                 Samrit Uddam Life: the daily dashboard
 ├── english/
@@ -22,7 +37,7 @@ studybook/
 ```
 
 A category is just a folder with a `book.json`. To add one (for example `it/cloud/aws/`), make the
-folders, put a `book.json` in each, and run `python tools/build_stations.py`.
+folders under `apps/web/`, put a `book.json` in each, and run `python tools/build_stations.py`.
 
 Each unit is one page with four tabs:
 
@@ -55,7 +70,7 @@ Each unit is one page with four tabs:
 
 A 6-month plan from beginner, 2 hours a day, 6 days a week: [the plan](https://uddamsamrit.github.io/studybook/english/ielts/plan/).
 The Telegram bot sends today's IELTS plan every morning at 6:30 (write `/ielts` to see it any time).
-The plan lives in `english/ielts/plan/plan.json`; rebuild the page with `python tools/build_ielts.py english/ielts/plan`.
+The plan lives in `apps/web/english/ielts/plan/plan.json`; rebuild the page with `python tools/build_ielts.py english/ielts/plan`.
 
 ### IT > DevOps > Kubernetes: zero to hero · [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/)
 
@@ -83,7 +98,7 @@ An AI can read every unit as text from the feed: [feed.xml](https://uddamsamrit.
 The system for my life: one daily dashboard on the site ([open](https://uddamsamrit.github.io/studybook/life/todo/)) and in a Telegram bot.
 It covers the top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, a startup idea a day, new people and community,
 a timed plan from 5:00 to 22:00 with time tracking, and an end-of-day review. The bot posts it at 5:00, reminds me at 21:30, and keeps
-the history for /today, /week, /month and /year. The list lives in `life/todo/todo.json`; the bot is `tools/todo_bot.py`.
+the history for /today, /week, /month and /year. The list lives in `apps/web/life/todo/todo.json`; the bot is `apps/bot/todo_bot.py` (see `apps/bot/README.md`).
 
 ## More English practice
 
@@ -106,27 +121,32 @@ A **book** is a folder with a `book.json` (title, Khmer title, description, orde
 What happens behind the scenes:
 
 ```
-<book>/<unit>/unit.json                    # the content: cards, Q&A, words (write this first)
-python <book>/<unit>/draw.py               # flat SVG pictures      -> img/
+apps/web/<book>/<unit>/unit.json           # the content: cards, Q&A, words (write this first)
+python apps/web/<book>/<unit>/draw.py      # flat SVG pictures      -> img/
 python tools/gen_audio.py <book>/<unit>    # native voice (edge-tts) -> audio/
 python tools/render_unit.py <book>/<unit>  # the unit page          -> index.html
 python tools/build_stations.py             # every book page and the homepage
 python tools/build_feed.py                 # feed.xml
-git push                                   # GitHub Pages updates the site
+git push, PR into dev, QA, merge to main   # the Pages Action publishes apps/web
 ```
 
-You need Python 3.12+ and `pip install edge-tts`. The builders use only the standard library.
+Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `python -m pip install -r tools/requirements.txt` (only `edge-tts`, for audio; `build_images.py` also needs Chrome). The bot needs no packages: `apps/bot/requirements.txt` is empty on purpose, so it starts on any Mac with plain Python.
 
 ## Folder layout
 
 ```
-.claude/skills/studybook/   the studybook skill (Claude Code reads it: type /studybook)
-index.html          homepage: one "station" per book
-<book>/book.json    a book or category: title, Khmer title, description, order
-<book>/<unit>/      one unit: unit.json, draw.py, index.html, img/, audio/
-public/assets/      shared styles and the page script
-public/icons/       app and browser icons
-tools/              builders (render, audio, stations, feed, pictures) and hub_template.html
-site.json           site title, study language (en) and translation language (Khmer)
-manifest.webmanifest, sw.js, offline.html   make the site installable (they must stay at the top)
+studybook/
+├── .claude/skills/studybook/   the studybook skill (local only, not in git)
+├── .github/workflows/pages.yml publishes apps/web to GitHub Pages on every push to main
+├── apps/
+│   ├── web/                    the study site (everything here is served)
+│   │   ├── index.html          homepage: one "station" per book
+│   │   ├── <book>/book.json    a book or category: title, Khmer title, description, order
+│   │   ├── <book>/<unit>/      one unit: unit.json, draw.py, index.html, img/, audio/
+│   │   ├── public/assets/      shared styles and the page script
+│   │   ├── public/icons/       app and browser icons
+│   │   ├── site.json           site title, study language (en) and translation language (Khmer)
+│   │   └── manifest.webmanifest, sw.js, offline.html   make the site installable (keep them at the top of apps/web)
+│   └── bot/                    the Telegram bot (Samrit Uddam Life + IELTS reminders)
+└── tools/                      builders (render, audio, stations, feed, pictures) and hub_template.html
 ```
