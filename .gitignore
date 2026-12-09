@@ -32,5 +32,5 @@ service-account*.json
 # Personal drafts that are not public yet
 it/interview/
 
-# The Claude Code skill (.claude/) stays on the Mac only, not in this repo
+# .claude/ is local only. The studybook skill lives outside the repo, in ~/.claude/skills/studybook
 .claude/
