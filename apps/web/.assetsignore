@@ -1,4 +1,3 @@
-# Files in apps/web that the Worker must NOT publish
 it/interview/
 .assetsignore
 DESIGN.md
