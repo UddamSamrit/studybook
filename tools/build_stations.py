@@ -10,8 +10,8 @@ made by build_todo.py). Books can nest as deep as needed:
 
     index.html                              the top-level books
     english/index.html                      English: Reading, Listening, Speaking, Writing
-    english/speaking/index.html             the Speaking units
-    english/speaking/<unit>/index.html      a unit page (render_unit.py)
+    english/skills/speaking/index.html      the Speaking units
+    english/skills/speaking/<unit>/index.html  a unit page (render_unit.py)
 
 Units that sit directly under the site root (no book) are listed on the root page too.
 A book.json with "draft": true is left out (with everything inside it) until you remove the flag.
@@ -91,17 +91,28 @@ def stop(i, key, href, title, sub, line, meta, lang, new=False):
             f'    </li>\n')
 
 
+def plural(n, word):
+    return f'<span><b>{n}</b> {word}{"s" if n != 1 else ""}</span>'
+
+
+def all_pages(b):
+    return [s for s in b['books'] if s.get('page')] + [p for s in b['books'] if not s.get('page') for p in all_pages(s)]
+
+
 def book_stop(i, b, href):
     if b.get('page'):
         return stop(i, b['id'], href, b['title'], b.get('title_km', ''), b.get('description', ''), f'<span>{e(b.get("meta", ""))}</span>', CFG.get('lang', 'en'))
-    us = all_units(b)
-    if not us:
-        meta = '<span>Coming soon</span>'
-    else:
-        meta = (f'<span><b>{len(us)}</b> unit{"s" if len(us) != 1 else ""}</span>'
-                f'<span><b>{sum(counts(u)[0] for u in us)}</b> cards</span><span><b>{sum(counts(u)[2] for u in us)}</b> words</span>')
-    if b['books']:
-        meta = f'<span><b>{len(b["books"])}</b> sections</span>' + meta
+    us, pages = all_units(b), all_pages(b)
+    sections = [s for s in b['books'] if not s.get('page')]
+    meta = plural(len(sections), 'section') if sections else ''
+    if us:
+        meta += plural(len(us), 'unit') + plural(sum(counts(u)[0] for u in us), 'card') + plural(sum(counts(u)[2] for u in us), 'word')
+    if pages and not us and len(pages) == 1:
+        meta += f'<span><b>{e(pages[0]["title"])}</b></span><span>{e(pages[0].get("meta", ""))}</span>'
+    elif pages:
+        meta += plural(len(pages), 'page')
+    if not us and not pages:
+        meta += '<span>Coming soon</span>'
     return stop(i, b['id'], href, b['title'], b.get('title_km', ''), b.get('description', ''), meta, CFG.get('lang', 'en'))
 
 
@@ -145,7 +156,7 @@ def page(b, parent_title):
     if first:  # "Start here" points at the first station until the learner opens a unit
         s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + e(child(first[0]) + '/'), s, count=1)
         s = re.sub(r'<p class="title" id="nowTitle">.*?</p>',
-                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span>{e(first[2])}</span></p>', s, count=1)
+                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span class="sub">{e(first[2])}</span></p>', s, count=1)
     # "You are here" works at every level: a unit inside a book lights up that book, and Continue opens the unit
     s = s.replace("if(s.dataset.unit===last)here=s;", "if(s.dataset.unit===last||(last&&last.indexOf(s.dataset.unit+'/')===0))here=s;")
     s = s.replace("var pos=get('sb:pos:'+here.dataset.unit,null);", "var pos=get('sb:pos:'+last,null);")

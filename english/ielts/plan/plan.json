@@ -1,0 +1,243 @@
+{
+ "title": "IELTS: 6-month plan",
+ "title_km": "ផែនការ IELTS រយៈពេល 6 ខែ",
+ "description": "From beginner to IELTS Band 9.0: 2 hours a day, 6 days a week. Band goals every month, a Telegram reminder every morning.",
+ "order": 0,
+ "start": "2026-12-10",
+ "months_total": 6,
+ "hours_per_day": 2,
+ "rest_day": "Sunday",
+ "level": "Beginner",
+ "target": "Band 9.0",
+ "exam": "IELTS Academic",
+ "honest": "Band 9.0 is the highest IELTS score: expert English, very close to a native speaker. From beginner it usually takes 1.5 to 3 years of daily study. These 6 months (about 300 hours) take you to around Band 5 to 5.5, then the road below carries you to 9.0. Check your band every month and keep going.",
+ "months": [
+  {
+   "n": 1,
+   "title": "English foundation",
+   "level": "A1",
+   "goals": [
+    "Basic grammar and sentence structure",
+    "500 common English words",
+    "Introduce yourself",
+    "Listen to slow English",
+    "Read short paragraphs"
+   ],
+   "band": "Band 3 - 3.5"
+  },
+  {
+   "n": 2,
+   "title": "Everyday communication",
+   "level": "A1 - A2",
+   "goals": [
+    "Present, past and future tense",
+    "500 more words",
+    "Daily conversations",
+    "Write 5 to 10 sentences every day",
+    "Listen to simple English stories"
+   ],
+   "band": "Band 3.5 - 4"
+  },
+  {
+   "n": 3,
+   "title": "Build confidence",
+   "level": "A2",
+   "goals": [
+    "More complex grammar",
+    "1,000+ words in total",
+    "Speak for 2 to 3 minutes",
+    "Read articles and get the main ideas",
+    "Write short paragraphs"
+   ],
+   "band": "Band 4 - 4.5"
+  },
+  {
+   "n": 4,
+   "title": "IELTS introduction",
+   "level": "IELTS basics",
+   "goals": [
+    "Listening and Reading question types",
+    "Speaking Parts 1, 2 and 3",
+    "Writing Task 1 and Task 2 basics",
+    "Timed exercises"
+   ],
+   "band": "Band 4.5 - 5"
+  },
+  {
+   "n": 5,
+   "title": "IELTS intensive practice",
+   "level": "Exam practice",
+   "goals": [
+    "Full Listening practice",
+    "Academic Reading exercises",
+    "Essay writing",
+    "Speaking mock tests",
+    "Find and fix your weak points"
+   ],
+   "band": "Band 5"
+  },
+  {
+   "n": 6,
+   "title": "Mock exams",
+   "level": "Exam ready",
+   "goals": [
+    "Full IELTS mock tests",
+    "Practise under exam conditions",
+    "Time management",
+    "Review every mistake",
+    "Book the real test if you are ready"
+   ],
+   "band": "Band 5 - 5.5"
+  }
+ ],
+ "daily": [
+  {
+   "min": 25,
+   "skill": "Listening",
+   "km": "ស្តាប់",
+   "do": "Listen and repeat"
+  },
+  {
+   "min": 25,
+   "skill": "Reading",
+   "km": "អាន",
+   "do": "Read and learn the new words"
+  },
+  {
+   "min": 25,
+   "skill": "Speaking",
+   "km": "និយាយ",
+   "do": "Talk and record yourself"
+  },
+  {
+   "min": 25,
+   "skill": "Writing",
+   "km": "សរសេរ",
+   "do": "Write sentences or an essay"
+  },
+  {
+   "min": 20,
+   "skill": "Grammar",
+   "km": "វេយ្យាករណ៍",
+   "do": "Study grammar and vocabulary"
+  }
+ ],
+ "sunday": "Light review or rest: read this week's words again and listen to one easy story.",
+ "rule": "Do not study only grammar. Use English every day: listen, speak, read and write.",
+ "weekly": [
+  "Complete 5 listening exercises",
+  "Read 5 English passages",
+  "Record 5 speaking practices",
+  "Write 3 short paragraphs or essays",
+  "Learn 50 to 70 new words",
+  "Complete 1 grammar review",
+  "Take 1 weekly English test"
+ ],
+ "resources": [
+  {
+   "name": "BBC Learning English",
+   "use": "Listening, pronunciation and grammar",
+   "url": "https://www.bbc.co.uk/learningenglish"
+  },
+  {
+   "name": "British Council LearnEnglish",
+   "use": "Grammar, vocabulary and reading",
+   "url": "https://learnenglish.britishcouncil.org/"
+  },
+  {
+   "name": "IELTS by IDP",
+   "use": "Official IELTS preparation",
+   "url": "https://ielts.idp.com/prepare"
+  },
+  {
+   "name": "Cambridge English",
+   "use": "Learning and exam practice",
+   "url": "https://www.cambridgeenglish.org/learning-english/"
+  }
+ ],
+ "day1": {
+  "words": [
+   {
+    "en": "Improve",
+    "km": "កែលម្អ"
+   },
+   {
+    "en": "Develop",
+    "km": "អភិវឌ្ឍ"
+   },
+   {
+    "en": "Understand",
+    "km": "យល់"
+   },
+   {
+    "en": "Practice",
+    "km": "អនុវត្ត"
+   },
+   {
+    "en": "Communicate",
+    "km": "ទំនាក់ទំនង"
+   },
+   {
+    "en": "Confident",
+    "km": "មានទំនុកចិត្ត"
+   },
+   {
+    "en": "Knowledge",
+    "km": "ចំណេះដឹង"
+   },
+   {
+    "en": "Opportunity",
+    "km": "ឱកាស"
+   },
+   {
+    "en": "Experience",
+    "km": "បទពិសោធន៍"
+   },
+   {
+    "en": "Achievement",
+    "km": "សមិទ្ធផល"
+   }
+  ],
+  "grammar": "Introduce yourself",
+  "lines": [
+   "My name is Samrit.",
+   "I am a software developer.",
+   "I work with technology.",
+   "I want to improve my English.",
+   "My goal is to achieve IELTS Band 9."
+  ],
+  "speaking": "Read the sentences aloud five times. Record your voice and listen to your pronunciation."
+ },
+ "teacher": [
+  "Correct your English sentences",
+  "Explain grammar in simple English and Khmer",
+  "Practise IELTS speaking conversations",
+  "Give you daily vocabulary tests",
+  "Check your writing and explain the mistakes",
+  "Give you IELTS mock exams"
+ ],
+ "reason": "Improve my English skills, all the way to Band 9.0",
+ "exam_why": "Academic is the harder test (university texts and graphs). A high Academic score proves your English is strong for any purpose, so it fits a Band 9.0 goal. You can switch to General Training later if you need it for work or migration.",
+ "road": [
+  {
+   "when": "Months 7 - 12",
+   "band": "Band 6.5",
+   "do": "Read news and articles every day, write one Task 2 essay a week, speak 10 minutes daily."
+  },
+  {
+   "when": "Year 2, first half",
+   "band": "Band 7.5",
+   "do": "Academic articles and podcasts at native speed, 2 essays a week checked by a teacher or AI, full mock test every month."
+  },
+  {
+   "when": "Year 2, second half",
+   "band": "Band 8.5",
+   "do": "Fix small mistakes: rare words, idioms, natural pronunciation, perfect grammar under time pressure."
+  },
+  {
+   "when": "Year 3",
+   "band": "Band 9.0",
+   "do": "Use English for everything: work, books, films, talks. Take the real Academic test when mocks show 8.5+ three times in a row."
+  }
+ ]
+}

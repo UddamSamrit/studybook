@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build a to-do page from <folder>/todo.json (the same file the Telegram bot reads).
 
-    python tools/build_todo.py english/todo
+    python tools/build_todo.py life/todo
 
 Writes <folder>/index.html (tick boxes, saved in this browser) and <folder>/page.json (so the book
 page lists it). "Every day" tasks reset each day; the other groups reset each Monday, like the bot.
@@ -23,6 +23,8 @@ def main():
     rel = sys.argv[1].strip('/')
     d = os.path.join(ROOT, rel)
     todo = json.load(io.open(os.path.join(d, 'todo.json'), encoding='utf-8'))
+    parent = os.path.join(os.path.dirname(d), 'book.json')
+    back = json.load(io.open(parent, encoding='utf-8'))['title'] if os.path.isfile(parent) else 'Back'
     up = '../' * (rel.count('/') + 1)
     byid = {it['id']: it for g in todo['groups'] for it in g.get('items', []) if 'id' in it}
     total = len(byid) - sum(1 for g in todo['groups'] if g.get('weekly') for it in g.get('items', []) if 'id' in it)
@@ -142,7 +144,7 @@ li.note{{padding-top:0;border-top:0}}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="../">&larr; English</a>
+  <a class="back" href="../">&larr; {e(back)}</a>
   <h1>{e(todo["title"])}</h1>
   <p class="km" lang="km">{e(todo["title_km"])}</p>
   <p class="mustline">Must-do today: <b id="mustTxt">0 of 5</b>. Everything else is a bonus.</p>

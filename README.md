@@ -6,14 +6,23 @@ A free study site with Khmer translations. It's a shelf of books, and each book 
 
 ```
 studybook/
-├── english/              English: the 4 skills
-│   ├── todo/             Samrit Uddam Life: the daily dashboard
-│   ├── reading/
-│   ├── listening/
-│   ├── speaking/         Introducing yourself
-│   └── writing/
-└── kubernetes/           Kubernetes: zero to hero (steps 0–11)
+├── life/
+│   └── todo/                 Samrit Uddam Life: the daily dashboard
+├── english/
+│   ├── skills/               The 4 skills
+│   │   ├── reading/
+│   │   ├── listening/
+│   │   ├── speaking/         Introducing yourself
+│   │   └── writing/
+│   └── ielts/
+│       └── plan/             IELTS: the 6-month plan
+└── it/
+    └── devops/
+        └── kubernetes/       Kubernetes: zero to hero (steps 0–11)
 ```
+
+A category is just a folder with a `book.json`. To add one (for example `it/cloud/aws/`), make the
+folders, put a `book.json` in each, and run `python tools/build_stations.py`.
 
 Each unit is one page with four tabs:
 
@@ -33,42 +42,48 @@ Each unit is one page with four tabs:
 
 ## Books
 
-### English: the 4 skills · [open](https://uddamsamrit.github.io/studybook/english/)
+### English > The 4 skills · [open](https://uddamsamrit.github.io/studybook/english/skills/)
 
 | Skill | What it trains | Units |
 |---|---|---|
-| [Reading](https://uddamsamrit.github.io/studybook/english/reading/) | Read short texts and understand the key words | coming soon |
-| [Listening](https://uddamsamrit.github.io/studybook/english/listening/) | Native audio at a calm speed | coming soon |
-| [Speaking](https://uddamsamrit.github.io/studybook/english/speaking/) | Lines for real conversations | [Introducing yourself](https://uddamsamrit.github.io/studybook/english/speaking/introducing-yourself/) |
-| [Writing](https://uddamsamrit.github.io/studybook/english/writing/) | Clear sentences for messages, emails and reports | coming soon |
+| [Reading](https://uddamsamrit.github.io/studybook/english/skills/reading/) | Read short texts and understand the key words | coming soon |
+| [Listening](https://uddamsamrit.github.io/studybook/english/skills/listening/) | Native audio at a calm speed | coming soon |
+| [Speaking](https://uddamsamrit.github.io/studybook/english/skills/speaking/) | Lines for real conversations | [Introducing yourself](https://uddamsamrit.github.io/studybook/english/skills/speaking/introducing-yourself/) |
+| [Writing](https://uddamsamrit.github.io/studybook/english/skills/writing/) | Clear sentences for messages, emails and reports | coming soon |
 
-### Kubernetes: zero to hero · [open](https://uddamsamrit.github.io/studybook/kubernetes/)
+### English > IELTS · [open](https://uddamsamrit.github.io/studybook/english/ielts/)
+
+A 6-month plan from beginner, 2 hours a day, 6 days a week: [the plan](https://uddamsamrit.github.io/studybook/english/ielts/plan/).
+The Telegram bot sends today's IELTS plan every morning at 6:30 (write `/ielts` to see it any time).
+The plan lives in `english/ielts/plan/plan.json`; rebuild the page with `python tools/build_ielts.py english/ielts/plan`.
+
+### IT > DevOps > Kubernetes: zero to hero · [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/)
 
 | Step | Unit | Link |
 |---|---|---|
-| 0 | Kubernetes basics | [open](https://uddamsamrit.github.io/studybook/kubernetes/00-basics/) |
-| 1 | Containers and images | [open](https://uddamsamrit.github.io/studybook/kubernetes/01-containers/) |
-| 2 | Pods and kubectl | [open](https://uddamsamrit.github.io/studybook/kubernetes/02-pods/) |
-| 3 | Deployments and rollouts | [open](https://uddamsamrit.github.io/studybook/kubernetes/03-deployments/) |
-| 4 | Services and Ingress | [open](https://uddamsamrit.github.io/studybook/kubernetes/04-services/) |
-| 5 | ConfigMaps and Secrets | [open](https://uddamsamrit.github.io/studybook/kubernetes/05-config/) |
-| 6 | Volumes and StatefulSets | [open](https://uddamsamrit.github.io/studybook/kubernetes/06-storage/) |
-| 7 | Scaling and health checks | [open](https://uddamsamrit.github.io/studybook/kubernetes/07-scaling/) |
-| 8 | Helm and namespaces | [open](https://uddamsamrit.github.io/studybook/kubernetes/08-helm/) |
-| 9 | Monitoring and debugging | [open](https://uddamsamrit.github.io/studybook/kubernetes/09-monitoring/) |
-| 10 | Security and RBAC | [open](https://uddamsamrit.github.io/studybook/kubernetes/10-security/) |
-| 11 | CI/CD and GitOps | [open](https://uddamsamrit.github.io/studybook/kubernetes/11-production/) |
+| 0 | Kubernetes basics | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/00-basics/) |
+| 1 | Containers and images | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/01-containers/) |
+| 2 | Pods and kubectl | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/02-pods/) |
+| 3 | Deployments and rollouts | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/03-deployments/) |
+| 4 | Services and Ingress | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/04-services/) |
+| 5 | ConfigMaps and Secrets | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/05-config/) |
+| 6 | Volumes and StatefulSets | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/06-storage/) |
+| 7 | Scaling and health checks | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/07-scaling/) |
+| 8 | Helm and namespaces | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/08-helm/) |
+| 9 | Monitoring and debugging | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/09-monitoring/) |
+| 10 | Security and RBAC | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/10-security/) |
+| 11 | CI/CD and GitOps | [open](https://uddamsamrit.github.io/studybook/it/devops/kubernetes/11-production/) |
 
-Old links such as `/studybook/kubernetes-basics/` still work: they forward to the new page.
+Old links (before the move to categories) no longer work: use the links above.
 
 An AI can read every unit as text from the feed: [feed.xml](https://uddamsamrit.github.io/studybook/feed.xml).
 
 ## Samrit Uddam Life
 
-The system for my life: one daily dashboard on the site ([open](https://uddamsamrit.github.io/studybook/english/todo/)) and in a Telegram bot.
+The system for my life: one daily dashboard on the site ([open](https://uddamsamrit.github.io/studybook/life/todo/)) and in a Telegram bot.
 It covers the top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, a startup idea a day, new people and community,
 a timed plan from 5:00 to 22:00 with time tracking, and an end-of-day review. The bot posts it at 5:00, reminds me at 21:30, and keeps
-the history for /today, /week, /month and /year. The list lives in `english/todo/todo.json`; the bot is `tools/todo_bot.py`.
+the history for /today, /week, /month and /year. The list lives in `life/todo/todo.json`; the bot is `tools/todo_bot.py`.
 
 ## More English practice
 
@@ -83,7 +98,7 @@ the history for /today, /week, /month and /year. The list lives in `english/todo
 Units are built with the [studybook skill](https://github.com/1l3oth/studybook). In Claude Code, open this folder and type:
 
 ```
-/studybook make a unit about <topic> in english/listening
+/studybook make a unit about <topic> in english/skills/listening
 ```
 
 A **book** is a folder with a `book.json` (title, Khmer title, description, order). A folder with a `book.json` inside a book is a section. A folder with a `unit.json` is a unit. Add `"draft": true` to a `book.json` to keep that book off the site while you work on it.

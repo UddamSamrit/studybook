@@ -30,4 +30,4 @@ service-account*.json
 .studybook-bot/
 
 # Personal drafts that are not public yet
-interview/
+it/interview/
