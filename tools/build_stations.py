@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from romanize import romanize  # noqa: E402
+import pagekit  # noqa: E402
 import sitecfg  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
@@ -163,7 +164,7 @@ def page(b, parent_title, crumbs=None):
     if depth:  # this page sits inside a book folder: point its own links back at the site root
         s = re.sub(r'((?:href|src)=")(?!https?:|#|mailto:|data:|/|\.\./)', lambda m: m.group(1) + up, s)
         s = s.replace("register('sw.js')", f"register('{up}sw.js', {{scope: '{up}'}})")
-        s = s.replace('<h1>', f'<a class="books-back" href="../">&larr; {e(parent_title)}</a>\n      <h1>', 1)
+        s = s.replace('<h1>', pagekit.crumbs_html(ROOT, rel) + '\n      <h1>', 1)
         s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(b["title"])} · {e(CFG.get("title", ""))}</title>', s, count=1)
         s = re.sub(r'<h1>.*?</h1>', lambda m: f'<h1>{e(b["title"])}</h1>', s, count=1)
     head = ('All books', 'Tap a book to see what is inside') if not depth else \
@@ -171,13 +172,14 @@ def page(b, parent_title, crumbs=None):
         (f'{b["title"]} · {len(b["units"])} unit{"s" if len(b["units"]) != 1 else ""}', 'Tap a station to study')
     s = re.sub(r'<div class="line-h"><h2>.*?</h2><span>.*?</span></div>',
                lambda m: f'<div class="line-h"><h2>{e(head[0])}</h2><span>{e(head[1])}</span></div>', s, count=1)
-    s = s.replace('</style>', '.books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}\n</style>', 1)
     s = s.replace('<body>', f'<body data-path="{e(rel)}">', 1)
     crumbs = crumbs if crumbs is not None else []
     us = all_units(b)
     figures = [(len([x for x in b['books'] if not x.get('page')]) or None, 'books' if not rel else 'sections'), (len(us), 'units'),
                (sum(counts(u)[0] for u in us), 'picture cards'), (sum(counts(u)[2] for u in us), 'words')]
     tiles = ''.join(f'<div style="--i:{n}"><b>{v}</b><span>{lab}</span></div>' for n, (v, lab) in enumerate((v, l) for v, l in figures if v))
+    summary = ' · '.join(f'{v} {lab[:-1] if v == 1 else lab}' for v, lab in figures if v) or 'Coming soon'
+    s = s.replace('<p class="summary">Study books with pictures, audio and words</p>', f'<p class="summary">{e(summary)}</p>', 1)
     s = s.replace('<div class="stats" id="stats"></div>', f'<div class="stats" id="stats">{tiles}</div>', 1)
     s = seo(s, b, rel, crumbs)
     s, n = re.subn(r'(<ol class="line" id="line">\n).*?(    <li class="stop next">)', lambda m: m.group(1) + ''.join(stops) + m.group(2), s, flags=re.S)
@@ -197,6 +199,7 @@ def page(b, parent_title, crumbs=None):
     s = s.replace("var pos=get('sb:pos:'+here.dataset.unit,null);", "var pos=get('sb:pos:'+last,null);")
     s = s.replace("document.getElementById('nowGo').href=here.querySelector('a.station').getAttribute('href');",
                   "var P=document.body.dataset.path||'';document.getElementById('nowGo').href=(P?last.slice(P.length+1):last)+'/';")
+    s = s.replace('</main>\n', '</main>\n' + pagekit.site_footer(up, CFG) + '\n', 1)
     io.open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8', newline='\n').write(s)
     print(f'{(rel + "/") if rel else ""}index.html: {len(b["books"])} sections, {len(b["units"])} units')
     for sb in b['books']:

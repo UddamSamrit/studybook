@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Uddam's Studybook</title>
 <meta name="description" content="Free study books with picture cards, native audio, Q&amp;A and words: English (the 4 skills and IELTS), IT (DevOps and Kubernetes) and a daily life dashboard, with Khmer translations.">
-<meta name="theme-color" content="#1C2A4A">
+<meta name="theme-color" content="#1C2A4A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://studybook.samrituddam.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Uddam's Studybook">
@@ -16,7 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="public/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="public/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="public/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Studybook">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -151,7 +154,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
 }
 @media (min-width:1440px){.wrap{max-width:1240px}}
 @media (prefers-reduced-motion:reduce){.line::before,.stop::before{animation:none!important;transition:none!important}}
-.books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Uddam's Studybook", "url": "https://studybook.samrituddam.com/", "description": "Free study books with picture cards, native audio, Q&A and words: English (the 4 skills and IELTS), IT (DevOps and Kubernetes) and a daily life dashboard, with Khmer translations.", "inLanguage": ["en", "km"], "author": {"@type": "Person", "name": "Samrit Uddam", "url": "https://samrituddam.com/"}}</script>
 </head>
@@ -160,7 +162,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   <div class="in wrap">
     <div>
       <h1>Uddam's Studybook</h1>
-      <p>Studybook line · <span id="count">1</span> station open</p>
+      <p class="summary">3 books · 13 units · 120 picture cards · 190 words</p>
     </div>
     <button class="install" id="install" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install app
@@ -229,6 +231,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   </div>
 
 </main>
+<footer class="site-foot"><div class="in"><p>&copy; 2026 Samrit Uddam · Uddam&#x27;s Studybook</p><nav aria-label="Site"><ul><li><a href="./">Home</a></li><li><a href="feed.xml">RSS feed</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="https://samrituddam.com/" rel="noopener">samrituddam.com</a></li><li><a href="https://github.com/UddamSamrit/studybook" rel="noopener">GitHub</a></li></ul></nav></div></footer>
 
 <script>
 (function(){
@@ -236,9 +239,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   var live=[].slice.call(document.querySelectorAll('.stop[data-unit]')).filter(function(s){return s.querySelector('a.station');});
-  var n=live.length;
-  document.getElementById('count').parentNode.lastChild.textContent=n===1?' station open':' stations open';
-  document.getElementById('count').textContent=n;
 
   // NEW holds until the unit is opened once
   var seen=get(KEY_SEEN,[]);

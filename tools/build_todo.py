@@ -28,8 +28,6 @@ def main():
     rel = sys.argv[1].strip('/')
     d = os.path.join(ROOT, rel)
     todo = json.load(io.open(os.path.join(d, 'todo.json'), encoding='utf-8'))
-    parent = os.path.join(os.path.dirname(d), 'book.json')
-    back = json.load(io.open(parent, encoding='utf-8'))['title'] if os.path.isfile(parent) else 'Back'
     up = '../' * (rel.count('/') + 1)
     byid = {it['id']: it for g in todo['groups'] for it in g.get('items', []) if 'id' in it}
     total = len(byid) - sum(1 for g in todo['groups'] if g.get('weekly') for it in g.get('items', []) if 'id' in it)
@@ -89,10 +87,9 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(todo["title"])} · Studybook</title>
 <meta name="description" content="{e(todo["description"])}">
+{pagekit.crumbs_ld(CFG, ROOT, rel, todo["title"])}
 {pagekit.seo_head(CFG, rel, todo["title"] + " · " + CFG.get("title", ""), todo["description"], {"@type": "WebPage", "inLanguage": ["en", "km"]})}
-<meta name="theme-color" content="#1C2A4A">
-<link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="icon" href="{up}public/icons/icon.svg" type="image/svg+xml">
+{pagekit.pwa_head(up)}
 <link rel="preload" href="{up}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}public/assets/fonts.css">
@@ -105,7 +102,6 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gothic A1",s
 .km{{font-family:"Noto Sans Khmer","Gothic A1",sans-serif}}
 header{{background:var(--navy);color:#fff;padding:18px 16px 16px}}
 .wrap{{max-width:760px;margin:0 auto}}
-header a.back{{color:#fff;opacity:.85;text-decoration:none;font-weight:700;font-size:.9rem}}
 header h1{{margin:.3rem 0 .1rem;font-size:1.5rem;line-height:1.25}}
 header p{{margin:0;opacity:.85}}
 .total{{display:flex;align-items:center;gap:12px;margin-top:12px}}
@@ -147,11 +143,12 @@ li.note{{padding-top:0;border-top:0}}
 .foot{{text-align:center;font-weight:800;letter-spacing:.04em}}
 .must{{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#fff;background:#D7372B;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}}
 .mustline{{margin:10px 0 0;font-size:.95rem}}
+{pagekit.CRUMBS_CSS}{pagekit.FOOTER_CSS}header .crumbs{{margin:0 0 .4rem -.15rem}}
 {pagekit.layout_css("columns")}</style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="../">&larr; {e(back)}</a>
+  {pagekit.crumbs_html(ROOT, rel)}
   <h1>{e(todo["title"])}</h1>
   <p class="km" lang="km">{e(todo["title_km"])}</p>
   <p class="mustline">Must-do today: <b id="mustTxt">0 of 5</b>. Everything else is a bonus.</p>
@@ -161,6 +158,7 @@ li.note{{padding-top:0;border-top:0}}
   <p class="note">Daily goal: <b>{e(todo.get("goal", ""))}</b>. Everything resets each morning, except the week goals, which reset each Monday. For history and reports, use the Telegram bot.</p>
 {"".join(groups)}</main>
 <footer class="wrap">{"".join(f'<p class="foot">{e(x)}</p>' for x in todo.get("footer", []))}<p>The same dashboard is in the Telegram bot, so both always match. Notes and ticks on this page are saved on this phone only.</p></footer>
+{pagekit.site_footer(up, CFG)}
 <script>
 (function(){{
   function pad(n){{return (n<10?'0':'')+n;}}
@@ -206,6 +204,7 @@ li.note{{padding-top:0;border-top:0}}
   count();
 }})();
 </script>
+{pagekit.sw_register(up)}
 </body>
 </html>
 '''

@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from romanize import romanize  # noqa: E402
+import pagekit  # noqa: E402
 import sitecfg as SITECFG  # noqa: E402  (tools/sitecfg.py: title, web address, study language)
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
@@ -251,7 +252,9 @@ def render(u):
 <meta name="description" content="{e(u.get("description", u["title_en"]))}">
 <link rel="canonical" href="{SITE}{e(u["slug"])}/">
 {unit_ld(u)}
-<meta name="theme-color" content="#1C2A4A">
+{pagekit.crumbs_ld(CFG, ROOT, u["slug"], u["title_ko"])}
+<meta name="theme-color" content="#1C2A4A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(CFG["title"])}">
 <meta property="og:title" content="{e(u["title_ko"])} · {e(u["title_en"])}">
@@ -271,6 +274,7 @@ def render(u):
 <link rel="apple-touch-icon" sizes="167x167" href="{R}public/icons/apple-touch-icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{R}public/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="{e(CFG["short"])}">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="{R}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -283,7 +287,7 @@ def render(u):
 <body data-unit="{e(u["slug"])}" data-root="{R}">
 <header class="usign">
   <div class="wrap">
-    <div class="row"><a class="back" href="../">{ICON["back"]}{ui("노선도 · All units", "All units")}</a>{switch()}</div>
+    <div class="row">{pagekit.crumbs_html(ROOT, u["slug"])}{switch()}</div>
     <div class="utitle"><h1><span class="mk">{t(u["title_ko"])}</span><span class="only-en">{e(u["title_en"])}</span></h1><p><span class="not-en">{e(u["title_en"])}{" · " if u.get("subtitle") else ""}</span>{t(u.get("subtitle"))}</p></div>
   </div>
   <div class="stripe" aria-hidden="true"></div>
@@ -329,6 +333,7 @@ def render(u):
   </section>
   <section class="panel full" id="p-full" role="tabpanel">{"".join(fh)}</section>
 </main>
+{pagekit.site_footer(R, CFG)}
 
 <div class="dock">
   <div class="acts" id="a-cards">

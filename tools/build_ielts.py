@@ -30,8 +30,6 @@ def main():
     d = os.path.join(ROOT, rel)
     p = json.load(io.open(os.path.join(d, 'plan.json'), encoding='utf-8'))
     up = '../' * (rel.count('/') + 1)
-    parent = os.path.join(os.path.dirname(d), 'book.json')
-    back = json.load(io.open(parent, encoding='utf-8'))['title'] if os.path.isfile(parent) else 'Back'
     minutes = sum(x['min'] for x in p['daily'])
 
     months = ''.join(
@@ -56,10 +54,9 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p["title"])} · Studybook</title>
 <meta name="description" content="{e(p["description"])}">
+{pagekit.crumbs_ld(CFG, ROOT, rel, p["title"])}
 {pagekit.seo_head(CFG, rel, p["title"] + " · " + CFG.get("title", ""), p["description"], {"@type": "Course", "provider": {"@type": "Person", "name": "Samrit Uddam", "url": "https://samrituddam.com/"}, "inLanguage": "en", "educationalLevel": p["level"], "timeRequired": "P6M"})}
-<meta name="theme-color" content="#1C2A4A">
-<link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="icon" href="{up}public/icons/icon.svg" type="image/svg+xml">
+{pagekit.pwa_head(up)}
 <link rel="preload" href="{up}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}public/assets/fonts.css">
@@ -71,7 +68,6 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",
 .km{{font-family:"Noto Sans Khmer","Gothic A1",sans-serif}}
 .wrap{{max-width:760px;margin:0 auto}}
 header{{background:var(--navy);color:#fff;padding:18px 16px 16px}}
-header a.back{{color:#fff;opacity:.85;text-decoration:none;font-weight:700;font-size:.9rem}}
 header h1{{margin:.3rem 0 .1rem;font-size:1.5rem;line-height:1.25}}
 header p{{margin:0;opacity:.85}}
 .stats{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}}
@@ -122,11 +118,12 @@ footer{{color:var(--mute);font-size:.85rem;padding-bottom:32px}}
   #months .month.cur{{margin:0}}
   #months .month:hover{{transform:translateY(-2px)}}
 }}
-{pagekit.layout_css("grid")}</style>
+{pagekit.CRUMBS_CSS}{pagekit.FOOTER_CSS}header .crumbs{{margin:0 0 .4rem -.15rem}}
+{pagekit.layout_css("columns")}</style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="../">&larr; {e(back)}</a>
+  {pagekit.crumbs_html(ROOT, rel)}
   <h1>{e(p["title"])}</h1>
   <p class="km" lang="km">{e(p["title_km"])}</p>
   <div class="stats">
@@ -184,6 +181,7 @@ footer{{color:var(--mute);font-size:.85rem;padding-bottom:32px}}
   </section>
 </main>
 <footer class="wrap"><p>The Telegram bot sends today's IELTS plan every morning. Write /ielts in the group to see it any time.</p></footer>
+{pagekit.site_footer(up, CFG)}
 <script>
 (function(){{
   var start=new Date('{e(p["start"])}T00:00:00'), now=new Date(); now.setHours(0,0,0,0);
@@ -207,6 +205,7 @@ footer{{color:var(--mute);font-size:.85rem;padding-bottom:32px}}
   count();
 }})();
 </script>
+{pagekit.sw_register(up)}
 </body>
 </html>
 '''

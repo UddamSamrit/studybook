@@ -1,7 +1,7 @@
 {
   "name": "Uddam's Studybook",
   "short_name": "Studybook",
-  "description": "Study books with picture cards, native audio, Q&A and words: English, Kubernetes and interview prep, with Khmer translations.",
+  "description": "Study books with picture cards, native audio, Q&A and words: English (the 4 skills and IELTS), IT (DevOps and Kubernetes) and a daily life dashboard, with Khmer translations.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -118,6 +118,92 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "The daily life dashboard",
+      "url": "life/todo/",
+      "icons": [
+        {
+          "src": "public/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "IELTS plan",
+      "short_name": "IELTS",
+      "description": "The 6-month IELTS plan",
+      "url": "english/ielts/plan/",
+      "icons": [
+        {
+          "src": "public/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Kubernetes",
+      "short_name": "Kubernetes",
+      "description": "Kubernetes: zero to hero",
+      "url": "it/devops/kubernetes/",
+      "icons": [
+        {
+          "src": "public/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "public/screens/home-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "All books on the homepage"
+    },
+    {
+      "src": "public/screens/unit-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "A unit with picture cards, audio and Khmer"
+    },
+    {
+      "src": "public/screens/home-wide.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "All books on a computer"
+    },
+    {
+      "src": "public/screens/book-wide.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The Kubernetes book"
     }
   ]
 }

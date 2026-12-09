@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English · Uddam&#x27;s Studybook</title>
 <meta name="description" content="The 4 skills, and IELTS preparation. (ភាសាអង់គ្លេស)">
-<meta name="theme-color" content="#1C2A4A">
+<meta name="theme-color" content="#1C2A4A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://studybook.samrituddam.com/english/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Uddam's Studybook">
@@ -16,7 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../public/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../public/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../public/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Studybook">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -151,7 +154,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
 }
 @media (min-width:1440px){.wrap{max-width:1240px}}
 @media (prefers-reduced-motion:reduce){.line::before,.stop::before{animation:none!important;transition:none!important}}
-.books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Uddam's Studybook", "item": "https://studybook.samrituddam.com/"}, {"@type": "ListItem", "position": 2, "name": "English", "item": "https://studybook.samrituddam.com/english/"}]}</script>
 </head>
@@ -159,9 +161,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
 <header class="sign">
   <div class="in wrap">
     <div>
-      <a class="books-back" href="../">&larr; All books</a>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="home-label">Home</span></a></li></ol></nav>
       <h1>English</h1>
-      <p>Studybook line · <span id="count">1</span> station open</p>
+      <p class="summary">2 sections · 1 unit · 10 picture cards · 18 words</p>
     </div>
     <button class="install" id="install" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Install app
@@ -222,6 +224,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   </div>
 
 </main>
+<footer class="site-foot"><div class="in"><p>&copy; 2026 Samrit Uddam · Uddam&#x27;s Studybook</p><nav aria-label="Site"><ul><li><a href="../">Home</a></li><li><a href="../feed.xml">RSS feed</a></li><li><a href="../sitemap.xml">Sitemap</a></li><li><a href="https://samrituddam.com/" rel="noopener">samrituddam.com</a></li><li><a href="https://github.com/UddamSamrit/studybook" rel="noopener">GitHub</a></li></ul></nav></div></footer>
 
 <script>
 (function(){
@@ -229,9 +232,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offse
   function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   var live=[].slice.call(document.querySelectorAll('.stop[data-unit]')).filter(function(s){return s.querySelector('a.station');});
-  var n=live.length;
-  document.getElementById('count').parentNode.lastChild.textContent=n===1?' station open':' stations open';
-  document.getElementById('count').textContent=n;
 
   // NEW holds until the unit is opened once
   var seen=get(KEY_SEEN,[]);
