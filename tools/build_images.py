@@ -3,7 +3,7 @@
 
     python tools/build_images.py            # or: set CHROME=path\\to\\chrome.exe first
 
-Icons come from icons/icon.svg and icons/icon-maskable.svg. Apple icons use the full-bleed drawing
+Icons come from public/icons/icon.svg and public/icons/icon-maskable.svg. Apple icons use the full-bleed drawing
 because iOS rounds the corners itself and paints transparency black. Maskable icons keep the drawing
 inside Android's safe circle. Covers (og/<slug>.png, 1200x630) are what Facebook, Instagram DMs,
 KakaoTalk and others show when a link is shared.
@@ -97,7 +97,7 @@ def cover_page(title, en, meta, img=None):
 
 def main():
     exe = chrome()
-    ic = os.path.join(ROOT, 'icons')
+    ic = os.path.join(ROOT, 'public', 'icons')
     plain = io.open(os.path.join(ic, 'icon.svg'), encoding='utf-8').read()
     full = io.open(os.path.join(ic, 'icon-maskable.svg'), encoding='utf-8').read()
     for n in ANY:

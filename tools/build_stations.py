@@ -143,8 +143,8 @@ def page(b, parent_title):
         s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(b["title"])} · {e(CFG.get("title", ""))}</title>', s, count=1)
         s = re.sub(r'<h1>.*?</h1>', lambda m: f'<h1>{e(b["title"])}</h1>', s, count=1)
     head = ('All books', 'Tap a book to see what is inside') if not depth else \
-        (f'{b["title"]} · {len(b["books"])} sections', 'Tap a section') if b['books'] and not b['units'] else \
-        (f'{b["title"]} · {len(b["units"])} units', 'Tap a station to study')
+        (f'{b["title"]} · {len(b["books"])} section{"s" if len(b["books"]) != 1 else ""}', 'Tap a section') if b['books'] and not b['units'] else \
+        (f'{b["title"]} · {len(b["units"])} unit{"s" if len(b["units"]) != 1 else ""}', 'Tap a station to study')
     s = re.sub(r'<div class="line-h"><h2>.*?</h2><span>.*?</span></div>',
                lambda m: f'<div class="line-h"><h2>{e(head[0])}</h2><span>{e(head[1])}</span></div>', s, count=1)
     s = s.replace('</style>', '.books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}\n</style>', 1)
@@ -157,6 +157,10 @@ def page(b, parent_title):
         s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + e(child(first[0]) + '/'), s, count=1)
         s = re.sub(r'<p class="title" id="nowTitle">.*?</p>',
                    lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span class="sub">{e(first[2])}</span></p>', s, count=1)
+    else:
+        s = s.replace('<section class="now" aria-label="Continue studying">', '<section class="now" aria-label="Continue studying" hidden>', 1)
+        s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + '../', s, count=1)
+        s = re.sub(r'<p class="title" id="nowTitle">.*?</p>', '<p class="title" id="nowTitle"></p>', s, count=1, flags=re.S)
     # "You are here" works at every level: a unit inside a book lights up that book, and Continue opens the unit
     s = s.replace("if(s.dataset.unit===last)here=s;", "if(s.dataset.unit===last||(last&&last.indexOf(s.dataset.unit+'/')===0))here=s;")
     s = s.replace("var pos=get('sb:pos:'+here.dataset.unit,null);", "var pos=get('sb:pos:'+last,null);")
