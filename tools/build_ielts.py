@@ -13,6 +13,11 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pagekit  # noqa: E402
+import sitecfg  # noqa: E402
+
+CFG = sitecfg.load()
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 
@@ -51,15 +56,16 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p["title"])} · Studybook</title>
 <meta name="description" content="{e(p["description"])}">
+{pagekit.seo_head(CFG, rel, p["title"] + " · " + CFG.get("title", ""), p["description"], {"@type": "Course", "provider": {"@type": "Person", "name": "Samrit Uddam", "url": "https://samrituddam.com/"}, "inLanguage": "en", "educationalLevel": p["level"], "timeRequired": "P6M"})}
 <meta name="theme-color" content="#1C2A4A">
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" href="{up}public/icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&family=Noto+Sans+Khmer:wght@400;600&display=swap">
+<link rel="preload" href="{up}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}public/assets/fonts.css">
 <style>
 :root{{--bg:#F4F6FA;--card:#FFFFFF;--ink:#23262D;--mute:#5A6270;--line:#DDE1E8;--navy:#1C2A4A;--c:#D7372B}}
-@media (prefers-color-scheme: dark){{:root{{--bg:#12151C;--card:#1B2029;--ink:#E8EAEE;--mute:#9AA3B2;--line:#2C3340}}}}
+@media (prefers-color-scheme: dark){{:root{{--bg:#12151C;--card:#1B2029;--ink:#E8EAEE;--mute:#9AA3B2;--line:#2C3340;--c:#FF6B5E}}}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1",system-ui,sans-serif}}
 .km{{font-family:"Noto Sans Khmer","Gothic A1",sans-serif}}
@@ -89,7 +95,8 @@ ol,ul{{margin:0;padding:0;list-style:none}}
 .month.cur .now{{display:inline}}
 .month.cur{{background:color-mix(in srgb,var(--c) 7%,transparent);margin:0 -8px;padding:10px 8px;border-radius:8px}}
 table{{width:100%;border-collapse:collapse}}
-td{{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}}
+td,th{{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top;text-align:left}}
+th{{border-top:0;font-size:.78rem;color:var(--mute);font-weight:700}}
 tr:first-child td{{border-top:0}}
 .tm{{font-family:ui-monospace,Menlo,monospace;font-weight:700;white-space:nowrap;color:var(--mute)}}
 .note{{color:var(--mute);font-size:.92rem;margin:8px 0 0}}
@@ -107,8 +114,15 @@ input:checked~span:last-child{{text-decoration:line-through;color:var(--mute)}}
 .res a{{font-weight:800;color:var(--c)}}
 .res span{{color:var(--mute);font-size:.9rem}}
 .dots{{list-style:disc;padding-left:1.2em;margin:0 0 8px}}
-footer{{color:var(--mute);font-size:.85rem;padding:0 16px 32px}}
-</style>
+footer{{color:var(--mute);font-size:.85rem;padding-bottom:32px}}
+.month{{transition:transform .2s}}
+@media (min-width:1024px){{
+  #months{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+  #months .month{{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}}
+  #months .month.cur{{margin:0}}
+  #months .month:hover{{transform:translateY(-2px)}}
+}}
+{pagekit.layout_css("grid")}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -124,13 +138,14 @@ footer{{color:var(--mute);font-size:.85rem;padding:0 16px 32px}}
   <p class="today" id="today">Starts {e(p["start"])}.</p>
 </div></header>
 <main class="wrap">
-  <section class="honest"><h2>An honest word</h2><p>{e(p["honest"])}</p></section>
-  <section><h2>1. Six-month roadmap</h2>
+  <section class="honest wide"><h2>An honest word</h2><p>{e(p["honest"])}</p></section>
+  <section class="wide"><h2>1. Six-month roadmap</h2>
     <ol id="months">
 {months}    </ol>
   </section>
   <section><h2>2. Every day: {minutes // 60} hours</h2>
     <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Skill</th><th scope="col">What to do</th></tr></thead>
 {daily}    </table>
     <p class="note">Six days a week. {e(p["rest_day"])}: {e(p["sunday"])}</p>
     <p class="note"><b>{e(p["rule"])}</b></p>
@@ -147,6 +162,7 @@ footer{{color:var(--mute);font-size:.85rem;padding:0 16px 32px}}
   <section><h2>5. Day 1 lesson</h2>
     <p><b>10 words</b></p>
     <table>
+      <thead><tr><th scope="col">English</th><th scope="col">Khmer</th></tr></thead>
 {words}    </table>
     <p><b>Grammar: {e(p["day1"]["grammar"])}</b></p>
     <ul class="dots">{lines}</ul>
@@ -159,6 +175,7 @@ footer{{color:var(--mute);font-size:.85rem;padding:0 16px 32px}}
   <section><h2>7. The road to {e(p["target"])}</h2>
     <p class="note">After the 6 months, keep 2 hours a day:</p>
     <table>
+      <thead><tr><th scope="col">When</th><th scope="col">Band and what to do</th></tr></thead>
 {road}    </table>
   </section>
   <section><h2>8. Your test</h2>

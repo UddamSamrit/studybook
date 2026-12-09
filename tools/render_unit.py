@@ -101,6 +101,16 @@ def cplay(au, n, cls):
             '<path class="i-stop" d="M7 6h3.5v12H7zM13.5 6H17v12h-3.5z" fill="currentColor"/></svg></button>')
 
 
+def unit_ld(u):
+    data = {'@context': 'https://schema.org', '@type': 'LearningResource', 'name': f'{u["title_ko"]} · {u["title_en"]}',
+            'description': u.get('description', u['title_en']), 'url': f'{SITE}{u["slug"]}/', 'image': f'{SITE}og/{u["slug"]}.png',
+            'inLanguage': [LANG['code'], 'km'], 'learningResourceType': 'Flashcards', 'isAccessibleForFree': True,
+            'author': {'@type': 'Person', 'name': 'Samrit Uddam', 'url': 'https://samrituddam.com/'}}
+    if u.get('published'):
+        data['datePublished'] = u['published']
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
 def render(u):
     global KO, LANG
     LANG = SITECFG.lang_of(u, CFG)
@@ -239,6 +249,8 @@ def render(u):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(u["title_ko"])} · {e(u["title_en"])} · {e(CFG["short"])}</title>
 <meta name="description" content="{e(u.get("description", u["title_en"]))}">
+<link rel="canonical" href="{SITE}{e(u["slug"])}/">
+{unit_ld(u)}
 <meta name="theme-color" content="#1C2A4A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(CFG["title"])}">
@@ -261,9 +273,9 @@ def render(u):
 <meta name="apple-mobile-web-app-title" content="{e(CFG["short"])}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
+<link rel="preload" href="{R}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{R}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{R}public/assets/fonts.css">
 <link rel="stylesheet" href="{R}public/assets/line.css?{V}">
 <link rel="stylesheet" href="{R}public/assets/unit.css?{V}">
 <script src="{R}public/assets/script.js?{V}"></script>
@@ -306,7 +318,7 @@ def render(u):
           <p class="keys"><kbd>Space</kbd> listen · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>K</kbd> show text</p>
         </div>
       </section>
-      <div class="cards" role="list" aria-label="All lines">{"".join(ch)}</div>
+      <div class="cards" role="group" aria-label="All lines">{"".join(ch)}</div>
     </div>
     {credit}
   </section>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://studybook.samrituddam.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/life/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/ielts/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/life/todo/</loc><priority>0.8</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/ielts/plan/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/listening/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/reading/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/speaking/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/writing/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/</loc><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/english/skills/speaking/introducing-yourself/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/00-basics/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/01-containers/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/02-pods/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/03-deployments/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/04-services/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/05-config/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/06-storage/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/07-scaling/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/08-helm/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/09-monitoring/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/10-security/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://studybook.samrituddam.com/it/devops/kubernetes/11-production/</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+</urlset>

@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samrit Uddam Life · Studybook</title>
 <meta name="description" content="The system for my life: top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, startup ideas, new people, a timed plan from 5:00 to 22:00 and an end-of-day review.">
+<link rel="canonical" href="https://studybook.samrituddam.com/life/todo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uddam&#x27;s Studybook">
+<meta property="og:title" content="Samrit Uddam Life · Uddam&#x27;s Studybook">
+<meta property="og:description" content="The system for my life: top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, startup ideas, new people, a timed plan from 5:00 to 22:00 and an end-of-day review.">
+<meta property="og:url" content="https://studybook.samrituddam.com/life/todo/">
+<meta property="og:image" content="https://studybook.samrituddam.com/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://studybook.samrituddam.com/life/todo/", "name": "Samrit Uddam Life · Uddam's Studybook", "description": "The system for my life: top 3 priorities, Wintex work, learning, SOCHEATAAI, leadership, startup ideas, new people, a timed plan from 5:00 to 22:00 and an end-of-day review.", "@type": "WebPage", "inLanguage": ["en", "km"]}</script>
 <meta name="theme-color" content="#1C2A4A">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../public/icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&family=Noto+Sans+Khmer:wght@400;600&display=swap">
+<link rel="preload" href="../../public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../public/assets/fonts.css">
 <style>
 :root{--bg:#F4F6FA;--card:#FFFFFF;--ink:#23262D;--mute:#5A6270;--line:#DDE1E8;--navy:#1C2A4A}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12151C;--card:#1B2029;--ink:#E8EAEE;--mute:#9AA3B2;--line:#2C3340}}
@@ -50,6 +59,7 @@ a.go{flex:none;font-size:.85rem;font-weight:700;color:var(--c);text-decoration:n
 footer{color:var(--mute);font-size:.85rem;padding:0 16px 32px}
 li.sec{display:block;font-weight:800;font-size:.85rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:12px 0 2px}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--c);margin-right:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.code,a.go){border-color:currentColor;color:color-mix(in srgb,var(--c) 45%,#fff)}}
 .tm{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--mute);font-weight:700}
 ul.notes li,ul.track li,li.note{display:flex;align-items:center;gap:10px}
 ul.notes li span,ul.track li span:first-child{flex:none;min-width:9.5em;color:var(--mute);font-size:.9rem}
@@ -61,6 +71,35 @@ li.note{padding-top:0;border-top:0}
 .foot{text-align:center;font-weight:800;letter-spacing:.04em}
 .must{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#fff;background:#D7372B;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
 .mustline{margin:10px 0 0;font-size:.95rem}
+.wrap{max-width:760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{padding-left:0;padding-right:0}
+main{padding-top:16px;padding-bottom:16px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+main>section{animation:rise .6s cubic-bezier(.16,1,.3,1) both;transition:box-shadow .2s,transform .2s}
+main>section:hover{box-shadow:0 10px 26px rgba(22,32,58,.10)}
+main>section:nth-of-type(1){animation-delay:0.08s}
+main>section:nth-of-type(2){animation-delay:0.14s}
+main>section:nth-of-type(3){animation-delay:0.20s}
+main>section:nth-of-type(4){animation-delay:0.26s}
+main>section:nth-of-type(5){animation-delay:0.32s}
+main>section:nth-of-type(6){animation-delay:0.38s}
+main>section:nth-of-type(7){animation-delay:0.44s}
+main>section:nth-of-type(8){animation-delay:0.50s}
+main>section:nth-of-type(9){animation-delay:0.56s}
+main>section:nth-of-type(10){animation-delay:0.56s}
+main>section:nth-of-type(11){animation-delay:0.56s}
+main>section:nth-of-type(12){animation-delay:0.56s}
+main>section:first-of-type{animation:none}
+@media (min-width:1024px){
+  .wrap{max-width:1160px;padding-left:2rem;padding-right:2rem}
+  header{padding-top:28px;padding-bottom:24px}
+  header h1{font-size:2.2rem}
+  main{columns:2;column-gap:18px}
+  main>section{break-inside:avoid;display:inline-block;width:100%}
+  main>p{column-span:all}
+}
+@media (min-width:1440px){.wrap{max-width:1240px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>

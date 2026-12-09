@@ -12,6 +12,11 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pagekit  # noqa: E402
+import sitecfg  # noqa: E402
+
+CFG = sitecfg.load()
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 
@@ -84,12 +89,13 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(todo["title"])} · Studybook</title>
 <meta name="description" content="{e(todo["description"])}">
+{pagekit.seo_head(CFG, rel, todo["title"] + " · " + CFG.get("title", ""), todo["description"], {"@type": "WebPage", "inLanguage": ["en", "km"]})}
 <meta name="theme-color" content="#1C2A4A">
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" href="{up}public/icons/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&family=Noto+Sans+Khmer:wght@400;600&display=swap">
+<link rel="preload" href="{up}public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}public/assets/fonts.css">
 <style>
 :root{{--bg:#F4F6FA;--card:#FFFFFF;--ink:#23262D;--mute:#5A6270;--line:#DDE1E8;--navy:#1C2A4A}}
 @media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--bg:#12151C;--card:#1B2029;--ink:#E8EAEE;--mute:#9AA3B2;--line:#2C3340}}}}
@@ -129,6 +135,7 @@ a.go{{flex:none;font-size:.85rem;font-weight:700;color:var(--c);text-decoration:
 footer{{color:var(--mute);font-size:.85rem;padding:0 16px 32px}}
 li.sec{{display:block;font-weight:800;font-size:.85rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:12px 0 2px}}
 .code{{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--c);margin-right:2px}}
+@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]) :is(.code,a.go){{border-color:currentColor;color:color-mix(in srgb,var(--c) 45%,#fff)}}}}
 .tm{{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--mute);font-weight:700}}
 ul.notes li,ul.track li,li.note{{display:flex;align-items:center;gap:10px}}
 ul.notes li span,ul.track li span:first-child{{flex:none;min-width:9.5em;color:var(--mute);font-size:.9rem}}
@@ -140,7 +147,7 @@ li.note{{padding-top:0;border-top:0}}
 .foot{{text-align:center;font-weight:800;letter-spacing:.04em}}
 .must{{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:#fff;background:#D7372B;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}}
 .mustline{{margin:10px 0 0;font-size:.95rem}}
-</style>
+{pagekit.layout_css("columns")}</style>
 </head>
 <body>
 <header><div class="wrap">

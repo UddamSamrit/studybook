@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IELTS · Uddam&#x27;s Studybook</title>
-<meta name="description" content="Study books with picture cards, native audio, Q&A and words: English, Kubernetes and interview prep, with Khmer translations.">
+<meta name="description" content="Get ready for the IELTS test: listening, reading, writing and speaking.">
 <meta name="theme-color" content="#1C2A4A">
+<link rel="canonical" href="https://studybook.samrituddam.com/english/ielts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uddam's Studybook">
+<meta property="og:title" content="IELTS · Uddam&#x27;s Studybook">
+<meta property="og:description" content="Get ready for the IELTS test: listening, reading, writing and speaking.">
+<meta property="og:url" content="https://studybook.samrituddam.com/english/ielts/">
+<meta property="og:image" content="https://studybook.samrituddam.com/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../public/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../public/icons/apple-touch-icon.png">
@@ -13,9 +21,9 @@
 <meta name="apple-mobile-web-app-title" content="Studybook">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="alternate" type="application/rss+xml" title="Studybook feed" href="../../feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
+<link rel="preload" href="../../public/fonts/gothic-a1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../public/fonts/gothic-a1-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../public/assets/fonts.css">
 <link rel="stylesheet" href="../../public/assets/line.css?v=lyric1">
 <script src="../../public/assets/script.js?v=lyric1"></script>
 <style>
@@ -90,6 +98,28 @@ footer ul{list-style:none;margin:0;padding:0}
 footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 
 .sign-script{margin-top:.8rem}
+.hub{display:flex;flex-direction:column}
+.side{display:contents}
+.now{order:0}
+.track{order:1}
+footer{order:2}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.line-h{animation:rise .6s var(--ease-out) .14s both}
+.line::before{transform-origin:top;animation:grow .9s var(--ease-out) .15s both}
+.stop{animation:rise .6s var(--ease-out) both;animation-delay:calc(.18s + min(var(--i,0),8) * .06s)}
+.stop.next{--i:9}
+a.station:hover{transform:translateY(-3px)}
+a.station:hover .badge{transform:scale(1.06)}
+.badge{transition:transform .2s var(--ease)}
+.stop::before{transition:transform .25s var(--ease),border-color .25s}
+.stop:hover::before{transform:scale(1.25)}
+.go{transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s}
+.go:hover{box-shadow:0 10px 22px rgba(0,128,58,.3);transform:translateY(-1px);filter:brightness(1.06)}
+.go svg{transition:transform .25s var(--ease)}
+.go:hover svg{transform:translateX(4px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--here);outline-offset:3px;border-radius:12px}
+
 @media (min-width:720px){
   .now{grid-template-columns:auto 1fr auto;padding:1.2rem 1.3rem}
   .now .ring{grid-row:1/3}
@@ -97,8 +127,33 @@ footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1p
   .now .title{grid-column:2;grid-row:2}
   .go{grid-column:3;grid-row:1/3;margin:0;padding:0 1.4rem}
 }
+.stats{display:none;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0 0}
+.stats div{background:var(--surface);border-radius:12px;padding:.85rem 1rem;box-shadow:var(--shadow);animation:rise .6s var(--ease-out) both;animation-delay:calc(.2s + var(--i,0) * .05s)}
+.stats b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stats span{font-size:.8rem;color:var(--ink-2);font-weight:600}
+@media (min-width:1024px){
+  .wrap{max-width:1160px;padding-left:2rem;padding-right:2rem}
+  .sign{padding:2.2rem 0 1.6rem}
+  .sign h1{font-size:2.8rem}
+  .hub{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);column-gap:3.2rem;align-items:start}
+  .side{display:block;position:sticky;top:1.6rem;grid-column:1;grid-row:1;margin-top:2rem}
+  .track{grid-column:2;grid-row:1}
+  .hub .now{margin:0;grid-template-columns:auto 1fr;padding:1.3rem 1.3rem 1.4rem}
+  .hub .now .ring{grid-row:span 2}
+  .hub .now .where,.hub .now .title{grid-column:2;grid-row:auto}
+  .hub .go{grid-column:1/-1;grid-row:auto;margin-top:1rem;padding:0}
+  .side footer{margin-top:1.4rem;padding-bottom:0}
+  .stats{display:grid}
+  .line-h{margin-top:2rem}
+  .station{padding:1.15rem 1.35rem 1.2rem}
+  .st-ko{font-size:1.45rem}
+  .st-en{font-size:.95rem}
+}
+@media (min-width:1440px){.wrap{max-width:1240px}}
+@media (prefers-reduced-motion:reduce){.line::before,.stop::before{animation:none!important;transition:none!important}}
 .books-back{display:inline-block;margin:0 0 .35rem;font-size:.9rem;font-weight:700;color:inherit;opacity:.85;text-decoration:none}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Uddam's Studybook", "item": "https://studybook.samrituddam.com/"}, {"@type": "ListItem", "position": 2, "name": "English", "item": "https://studybook.samrituddam.com/english/"}, {"@type": "ListItem", "position": 3, "name": "IELTS", "item": "https://studybook.samrituddam.com/english/ielts/"}]}</script>
 </head>
 <body data-path="english/ielts">
 <header class="sign">
@@ -117,7 +172,8 @@ footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1p
 </header>
 <div class="stripe" aria-hidden="true"></div>
 
-<main class="wrap">
+<main class="wrap hub">
+  <aside class="side">
   <section class="now" aria-label="Continue studying">
     <span class="ring" aria-hidden="true"></span>
     <p class="where" id="nowWhere">Start here</p>
@@ -127,10 +183,19 @@ footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1p
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </section>
+  <div class="stats" id="stats"></div>
+  <footer>
+    <h2>Also on this site</h2>
+    <ul>
+      <li><a href="../../feed.xml">RSS feed</a> with every unit's full text, for AI tools</li>
+    </ul>
+  </footer>
+  </aside>
 
+  <div class="track">
   <div class="line-h"><h2>IELTS · 1 section</h2><span>Tap a section</span></div>
   <ol class="line" id="line">
-    <li class="stop" data-unit="english/ielts/plan" data-en="ផែនការ IELTS រយៈពេល 6 ខែ">
+    <li class="stop" data-unit="english/ielts/plan" data-en="ផែនការ IELTS រយៈពេល 6 ខែ" style="--i:0">
       <a class="station" href="plan/">
         <span class="st-top"><span class="badge">01</span></span>
         <p class="st-ko" lang="en"><span class="mk">IELTS: 6-month plan</span><span class="only-en">ផែនការ IELTS រយៈពេល 6 ខែ</span></p>
@@ -146,13 +211,8 @@ footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1p
     </li>
     <li class="marker" id="marker" aria-hidden="true" hidden></li>
   </ol>
+  </div>
 
-  <footer>
-    <h2>Also on this site</h2>
-    <ul>
-      <li><a href="../../feed.xml">RSS feed</a> with every unit's full text, for AI tools</li>
-    </ul>
-  </footer>
 </main>
 
 <script>
@@ -217,7 +277,7 @@ footer a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1p
   });
   window.addEventListener('appinstalled',function(){btn.hidden=true;hint.hidden=true;});
 
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js', {scope: '../../'}).catch(function(){});
 })();
 </script>
 </body>
