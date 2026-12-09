@@ -20,6 +20,8 @@ import edge_tts
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitecfg  # noqa: E402
 
+INCOMPLETE = getattr(edge_tts.exceptions, 'IncompleteAudio', edge_tts.exceptions.NoAudioReceived)
+
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 
 
@@ -75,7 +77,9 @@ def main():
                     try:  # a request that never answers must not hang the whole run: 60 s per clip, then retry
                         await asyncio.wait_for(edge_tts.Communicate(said, voice, rate='-5%').save(out), timeout=60)
                         return
-                    except (edge_tts.exceptions.NoAudioReceived, asyncio.TimeoutError):
+                    except (edge_tts.exceptions.NoAudioReceived, INCOMPLETE, asyncio.TimeoutError):
+                        if os.path.exists(out):
+                            os.remove(out)
                         await asyncio.sleep(1.5 * (attempt + 1))
                 raise RuntimeError(f'no audio after 8 tries: {text!r}')
         await asyncio.gather(*(one(t, o) for t, o in todo))
