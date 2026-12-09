@@ -1,5 +1,18 @@
 # Uddam's Studybook
 
+## About me
+
+**Samrit Uddam** · software developer from Cambodia
+
+- Software developer at Wintex Mega Plus, and CTO of SOCHEATAAI
+- Khmer is my first language; I am learning English every day, aiming for **IELTS Band 9.0**
+- Learning DevOps and Kubernetes, and building startup ideas on the side
+- Website: [samrituddam.com](https://samrituddam.com/) · GitHub: [@UddamSamrit](https://github.com/UddamSamrit)
+
+I built this studybook to learn in public: English, IT, and a daily system for my life.
+
+## The site
+
 A free study site with Khmer translations. It's a shelf of books, and each book has its own units. Open it on your phone and add it to your home screen, and it works like an app.
 
 **Open the site: https://uddamsamrit.github.io/studybook/**
