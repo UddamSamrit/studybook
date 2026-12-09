@@ -1,0 +1,4 @@
+# Site builders (tools/). Install: python -m pip install -r tools/requirements.txt
+# Python 3.12. Only gen_audio.py needs a package; every other builder uses the standard library.
+edge-tts==7.3.1    # native voices for unit audio (gen_audio.py)
+# build_images.py also needs Google Chrome or a Playwright Chromium on the machine (not a pip package).

@@ -117,7 +117,7 @@ python tools/build_feed.py                 # feed.xml
 git push, PR into dev, QA, merge to main   # the Pages Action publishes apps/web
 ```
 
-Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `pip install edge-tts`. The builders use only the standard library.
+Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `python -m pip install -r tools/requirements.txt` (only `edge-tts`, for audio). The bot needs no packages (`apps/bot/requirements.txt`).
 
 ## Folder layout
 

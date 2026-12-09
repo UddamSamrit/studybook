@@ -1,7 +1,7 @@
 # Telegram bot: Samrit Uddam Life
 
 `todo_bot.py` posts the daily dashboard to the Telegram group, the IELTS study plan, and the end-of-day
-review reminder, and keeps the history. Standard library only (Python 3.12).
+review reminder, and keeps the history. Standard library only (Python 3.12): `requirements.txt` lists no packages, so there is nothing to install.
 
 | Time (default) | Message | Setting in config.env |
 |---|---|---|

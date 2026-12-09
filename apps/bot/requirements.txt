@@ -1,0 +1,3 @@
+# Telegram bot (apps/bot/todo_bot.py): Python 3.12, standard library only.
+# No packages to install. Keep it this way: the bot must start on any Mac
+# with plain Python, and fewer packages means fewer things that can break.
