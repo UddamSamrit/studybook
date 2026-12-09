@@ -2,10 +2,15 @@
 // offline study. It exists so the app installs cleanly and shows a clear page, not the browser's
 // error, when there is no signal.
 const OFFLINE = 'offline.html';
-const CACHE = 'studybook-offline-v2';
+const CACHE = 'studybook-offline-v3';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE])).then(() => self.skipWaiting()));
+  e.waitUntil(
+    fetch(OFFLINE, { cache: 'reload' })
+      .then((r) => r.blob())
+      .then((body) => caches.open(CACHE).then((c) => c.put(OFFLINE, new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
