@@ -1,0 +1,19 @@
+// Cloudflare Worker that serves the study site (apps/web) as static files.
+// Live at https://studybook.samrituddam.com/ (and studybook.samrituddam20.workers.dev).
+// Deploy only after QA, from main: npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "studybook",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/web",
+    // "/it/devops/kubernetes" -> "/it/devops/kubernetes/", like GitHub Pages did
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Cloudflare makes the DNS record and the HTTPS certificate for this on deploy
+  "routes": [
+    { "pattern": "studybook.samrituddam.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}
