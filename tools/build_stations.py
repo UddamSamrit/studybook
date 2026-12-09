@@ -156,8 +156,8 @@ def page(b, parent_title):
     if first:  # "Start here" points at the first station until the learner opens a unit
         s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + e(child(first[0]) + '/'), s, count=1)
         s = re.sub(r'<p class="title" id="nowTitle">.*?</p>',
-                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span>{e(first[2])}</span></p>', s, count=1)
-    else:  # an empty book: hide "Start here" instead of showing the template's sample unit
+                   lambda m: f'<p class="title" id="nowTitle">{t(first[1])}<span class="sub">{e(first[2])}</span></p>', s, count=1)
+    else:
         s = s.replace('<section class="now" aria-label="Continue studying">', '<section class="now" aria-label="Continue studying" hidden>', 1)
         s = re.sub(r'(<a class="go" id="nowGo" href=")[^"]*', lambda m: m.group(1) + '../', s, count=1)
         s = re.sub(r'<p class="title" id="nowTitle">.*?</p>', '<p class="title" id="nowTitle"></p>', s, count=1, flags=re.S)
