@@ -130,7 +130,7 @@ python tools/build_feed.py                 # feed.xml
 git push, PR into dev, QA, merge to main   # the Pages Action publishes apps/web
 ```
 
-Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `python -m pip install -r tools/requirements.txt` (only `edge-tts`, for audio). The bot needs no packages (`apps/bot/requirements.txt`).
+Run these from the top of the repo. `<book>/<unit>` paths are inside `apps/web/`. You need Python 3.12+ and `python -m pip install -r tools/requirements.txt` (only `edge-tts`, for audio; `build_images.py` also needs Chrome). The bot needs no packages: `apps/bot/requirements.txt` is empty on purpose, so it starts on any Mac with plain Python.
 
 ## Folder layout
 

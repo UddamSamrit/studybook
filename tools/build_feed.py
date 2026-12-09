@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')  # the site
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitecfg  # noqa: E402
 

@@ -12,7 +12,6 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'apps', 'web')
-# Icons the pages ask for but that were never made (build_images.py makes them when Chrome is available).
 KNOWN_MISSING = ('apple-touch-icon', 'favicon-32')
 
 

@@ -5,7 +5,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-T = HERE  # the repo's tools/ folder, found by walking up
+T = HERE
 while not os.path.isfile(os.path.join(T, 'tools', 'flat_icons.py')) and os.path.dirname(T) != T:
     T = os.path.dirname(T)
 sys.path.insert(0, os.path.join(T, 'tools'))
