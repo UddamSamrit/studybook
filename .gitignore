@@ -31,3 +31,6 @@ service-account*.json
 
 # Personal drafts that are not public yet
 it/interview/
+
+# The Claude Code skill (.claude/) stays on the Mac only, not in this repo
+.claude/
