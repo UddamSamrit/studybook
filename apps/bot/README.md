@@ -24,6 +24,9 @@ On the Mac, from `~/.studybook-bot/` (never from this repo):
 ~/.studybook-bot/todo_bot.py    a copy of apps/bot/todo_bot.py
 ```
 
+First time: `cp apps/bot/.env.example ~/.studybook-bot/config.env`, then put in the token and the group id.
+The real settings file stays outside the repo because the repo is public.
+
 The LaunchAgent `com.studybook.todobot` keeps it running.
 
 ## Deploy a new version (after QA, once it is on main)
