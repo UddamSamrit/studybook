@@ -122,10 +122,11 @@ You need Python 3.12+ and `pip install edge-tts`. The builders use only the stan
 ```
 .claude/skills/studybook/   the studybook skill (Claude Code reads it: type /studybook)
 index.html          homepage: one "station" per book
-<book>/book.json    a book or section: title, Khmer title, description, order
+<book>/book.json    a book or category: title, Khmer title, description, order
 <book>/<unit>/      one unit: unit.json, draw.py, index.html, img/, audio/
-assets/             shared styles and the page script
+public/assets/      shared styles and the page script
+public/icons/       app and browser icons
 tools/              builders (render, audio, stations, feed, pictures) and hub_template.html
 site.json           site title, study language (en) and translation language (Khmer)
-manifest.webmanifest, sw.js, offline.html, icons/   make the site installable
+manifest.webmanifest, sw.js, offline.html   make the site installable (they must stay at the top)
 ```

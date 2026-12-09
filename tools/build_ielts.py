@@ -53,7 +53,7 @@ def main():
 <meta name="description" content="{e(p["description"])}">
 <meta name="theme-color" content="#1C2A4A">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}public/icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&family=Noto+Sans+Khmer:wght@400;600&display=swap">

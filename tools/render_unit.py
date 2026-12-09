@@ -3,7 +3,7 @@
 
     python tools/render_unit.py korean-funeral-visit
 
-The page links the shared ../assets/line.css, unit.css and unit.js, so every unit has the same
+The page links the shared ../public/assets/line.css, unit.css and unit.js, so every unit has the same
 look and behaviour. Audio and images stay as files beside the page (audio/, img/).
 """
 import html
@@ -251,22 +251,22 @@ def render(u):
 <meta property="og:image:alt" content="{e(u["title_ko"])} · {e(u["title_en"])}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{R}manifest.webmanifest">
-<link rel="icon" href="{R}icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="{R}icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{R}icons/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="120x120" href="{R}icons/apple-touch-icon-120.png">
-<link rel="apple-touch-icon" sizes="152x152" href="{R}icons/apple-touch-icon-152.png">
-<link rel="apple-touch-icon" sizes="167x167" href="{R}icons/apple-touch-icon-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="{R}icons/apple-touch-icon.png">
+<link rel="icon" href="{R}public/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{R}public/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{R}public/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="120x120" href="{R}public/icons/apple-touch-icon-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="{R}public/icons/apple-touch-icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="{R}public/icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{R}public/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="{e(CFG["short"])}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="{R}assets/line.css?{V}">
-<link rel="stylesheet" href="{R}assets/unit.css?{V}">
-<script src="{R}assets/script.js?{V}"></script>
+<link rel="stylesheet" href="{R}public/assets/line.css?{V}">
+<link rel="stylesheet" href="{R}public/assets/unit.css?{V}">
+<script src="{R}public/assets/script.js?{V}"></script>
 </head>
 <body data-unit="{e(u["slug"])}" data-root="{R}">
 <header class="usign">
@@ -362,7 +362,7 @@ def render(u):
   </div>
 </section>
 
-<script src="{R}assets/unit.js?{V}" defer></script>
+<script src="{R}public/assets/unit.js?{V}" defer></script>
 </body>
 </html>
 '''
