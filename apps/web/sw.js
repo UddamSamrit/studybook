@@ -1,4 +1,4 @@
-const VERSION = 'v5';
+const VERSION = 'v6';
 const OFFLINE = 'offline.html';
 const SHELL = 'studybook-shell-' + VERSION;
 const PAGES = 'studybook-pages-' + VERSION;
@@ -17,6 +17,7 @@ const SHELL_FILES = [
   'public/icons/icon-192.png',
   'manifest.webmanifest'
 ];
+const PRIVATE = /^\/(?:login|logout)$|^\/it\/assurance(?:\/|$)/i;
 const STATIC = /\.(?:css|js|woff2|svg|png|webmanifest)$/;
 
 function plainCopy(res) {
@@ -84,6 +85,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (PRIVATE.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(page(e));
     return;

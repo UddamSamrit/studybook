@@ -129,7 +129,7 @@ def main():
     og = os.path.join(ROOT, 'og')
     os.makedirs(og, exist_ok=True)
     units = [json.load(io.open(p, encoding='utf-8')) for p in sorted(glob.glob(os.path.join(ROOT, '**', 'unit.json'), recursive=True))
-             if not os.path.relpath(p, ROOT).replace(os.sep, '/').startswith('it/interview/')]
+             if not os.path.relpath(p, ROOT).replace(os.sep, '/').startswith('it/interview/') and not sitecfg.hidden(p)]
     for u in units:
         cards = u['cards']
         words = sum(len(g['items']) for g in u['vocab'])

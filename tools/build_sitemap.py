@@ -3,7 +3,7 @@
 
     python tools/build_sitemap.py
 
-Every index.html under apps/web is listed, except drafts ("draft": true in a book.json above it)
+Every index.html under apps/web is listed, except drafts and locked books ("draft" or "locked": true in a book.json above it)
 and folders named in apps/web/.assetsignore, which are never published.
 """
 import io
@@ -26,18 +26,6 @@ def ignored():
     return tuple(x.strip().rstrip('/') + '/' for x in lines if x.strip() and not x.startswith('#'))
 
 
-def draft(rel):
-    d = os.path.join(ROOT, rel)
-    while len(d) >= len(ROOT):
-        b = os.path.join(d, 'book.json')
-        if os.path.isfile(b) and json.load(io.open(b, encoding='utf-8')).get('draft'):
-            return True
-        if d == ROOT:
-            break
-        d = os.path.dirname(d)
-    return False
-
-
 def lastmod(rel):
     u = os.path.join(ROOT, rel, 'unit.json')
     return json.load(io.open(u, encoding='utf-8')).get('published', '') if os.path.isfile(u) else ''
@@ -50,7 +38,7 @@ def main():
         rel = os.path.relpath(here, ROOT).replace(os.sep, '/')
         rel = '' if rel == '.' else rel
         dirs.sort()
-        if 'index.html' not in files or (rel + '/').startswith(skip) or draft(rel):
+        if 'index.html' not in files or (rel + '/').startswith(skip) or sitecfg.hidden(here):
             continue
         pages.append(rel)
     rows = []

@@ -69,3 +69,19 @@ def lang_of(u, site=None):
     info['code'] = code
     info['support'] = u.get('support') or site.get('support') or 'English'
     return info
+
+
+def hidden(path, root=ROOT):
+    """True when a book.json at or above `path` (a folder or a file under apps/web) says "draft" or "locked"."""
+    d = os.path.abspath(path if os.path.isdir(path) else os.path.dirname(path))
+    root = os.path.abspath(root)
+    while d.startswith(root):
+        b = os.path.join(d, 'book.json')
+        if os.path.isfile(b):
+            book = json.load(io.open(b, encoding='utf-8'))
+            if book.get('draft') or book.get('locked'):
+                return True
+        if d == root:
+            break
+        d = os.path.dirname(d)
+    return False

@@ -15,6 +15,8 @@ made by build_todo.py). Books can nest as deep as needed:
 
 Units that sit directly under the site root (no book) are listed on the root page too.
 A book.json with "draft": true is left out (with everything inside it) until you remove the flag.
+A book.json with "locked": true gets its own pages, but no public page lists it: the Worker
+(apps/worker/index.js) asks for a login before it serves them.
 Each unit.json may carry "station_en" (one short line for the list); otherwise its description
 is used. The newest unit of a book gets the NEW tag (shown until opened). Every page is made from
 tools/hub_template.html, so all homepages share one design.
@@ -54,12 +56,14 @@ def scan(rel):
     """The book at folder `rel` ('' = site root): its sections (books) and units, in order."""
     here = os.path.join(ROOT, rel)
     book = jload(os.path.join(here, 'book.json')) if rel else {'title': CFG.get('title', 'Studybook')}
-    book['id'], book['books'], book['units'] = rel, [], []
+    book['id'], book['books'], book['units'], book['locked_books'] = rel, [], [], []
     for name in sorted(os.listdir(here)):
         sub = os.path.join(rel, name) if rel else name
         if os.path.isfile(os.path.join(ROOT, sub, 'book.json')):
-            if not jload(os.path.join(ROOT, sub, 'book.json')).get('draft'):  # "draft": true keeps a book off the site
-                book['books'].append(scan(sub))
+            meta = jload(os.path.join(ROOT, sub, 'book.json'))
+            if meta.get('draft'):  # "draft": true keeps a book off the site
+                continue
+            (book['locked_books'] if meta.get('locked') else book['books']).append(scan(sub))
         elif os.path.isfile(os.path.join(ROOT, sub, 'page.json')):  # a plain page, e.g. a to-do list (build_todo.py)
             pg = jload(os.path.join(ROOT, sub, 'page.json'))
             pg.update(id=sub, books=[], units=[], page=True)
@@ -202,7 +206,7 @@ def page(b, parent_title, crumbs=None):
     s = s.replace('</main>\n', '</main>\n' + pagekit.site_footer(up, CFG) + '\n', 1)
     io.open(os.path.join(ROOT, rel, 'index.html'), 'w', encoding='utf-8', newline='\n').write(s)
     print(f'{(rel + "/") if rel else ""}index.html: {len(b["books"])} sections, {len(b["units"])} units')
-    for sb in b['books']:
+    for sb in b['books'] + b['locked_books']:
         if sb.get('page'):
             continue
         page(sb, b['title'] if depth else 'All books', crumbs + [(b['title'] if rel else CFG.get('title', 'Studybook'), CFG.get('url', '') + (rel + '/' if rel else ''))])
