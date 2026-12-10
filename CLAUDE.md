@@ -19,7 +19,8 @@ A folder with `unit.json` is a unit, with `page.json` a plain page. `"draft": tr
 `apps/web/it/interview/` is a private draft: git-ignored, never publish it, never offer to.
 `"locked": true` in `book.json` builds the book but keeps it off every public list, the feed and the sitemap;
 the Worker asks for a login. `apps/web/it/assurance/` is locked and git-ignored (the repo is public): it lives
-only on Uddam's Mac and is deployed from there. A new locked book also needs its folder in `LOCKED` in
+only on Uddam's Mac and is deployed from there. `tools/check_locked.mjs` (the Worker's build command) stops a
+Cloudflare build of `main` that does not have those files, so it cannot remove the course from the live site. A new locked book also needs its folder in `LOCKED` in
 `apps/worker/index.js`, in the `PRIVATE` list in `apps/web/sw.js`, and in `.gitignore`.
 
 ## Commands
