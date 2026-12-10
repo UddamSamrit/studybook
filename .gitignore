@@ -12,6 +12,7 @@ __pycache__/
 *.env
 !.env.example
 config.env
+.dev.vars
 secrets/
 secret*
 *.secret
@@ -32,6 +33,7 @@ service-account*.json
 
 # Personal drafts that are not public yet
 apps/web/it/interview/
+apps/web/it/assurance/
 
 # .claude/ is local only. The studybook skill lives outside the repo, in ~/.claude/skills/studybook
 .claude/
